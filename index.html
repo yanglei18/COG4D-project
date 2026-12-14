@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d18">
+  <title>COG4D — Beyond Observed Surfaces · AAAI 2027</title>
+  <meta name="description" content="Explore complete moving objects reconstructed from a single RGB video. A 4D scene viewer, a three-minute film and the research behind COG4D.">
+  <meta name="citation_title" content="Beyond Observed Surfaces: Grounding Complete Object Geometry in 4D Scene Reconstruction">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_author" content="Lei Yang">
+  <meta name="citation_author" content="Yingchen Tian">
+  <meta name="citation_author" content="Li Wang">
+  <meta name="citation_author" content="Ziying Song">
+  <meta name="citation_author" content="Shaoqing Xu">
+  <meta name="citation_author" content="Haibao Yu">
+  <meta name="citation_author" content="Jiahuan Zhang">
+  <meta name="citation_author" content="Kaicheng Yu">
+  <meta name="citation_author" content="Chen Lv">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/vendor/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="main.css?v=6">
+  <link rel="stylesheet" href="explorer-v6.css?v=6">
+  <link rel="stylesheet" href="presentation.css?v=6">
+  <script defer src="page.js?v=6"></script>
+  <script defer src="demos.js?v=6"></script>
+  <script defer src="explorer.js?v=6"></script>
+  <script defer src="matches.js?v=6"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprites">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.8l13 8a1 1 0 0 1 0 1.6l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M6 2.5h8l4.8 5V21H5V2.5zM13 3v5h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.58 22c.56.1.77-.23.77-.53v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.72 2.64 1.23 3.29.94.1-.73.4-1.22.71-1.5-2.5-.29-5.14-1.26-5.14-5.59 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.44.11-2.99 0 0 .95-.3 3.11 1.16a10.7 10.7 0 0 1 5.66 0c2.16-1.46 3.11-1.16 3.11-1.16.62 1.55.23 2.71.12 2.99.72.79 1.16 1.8 1.16 3.03 0 4.34-2.65 5.3-5.16 5.58.4.35.76 1.04.76 2.1v3.08c0 .3.2.64.78.53A11.3 11.3 0 0 0 12 .9Z"/></symbol>
+  <symbol id="point" viewBox="0 0 24 24"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="3"/></symbol>
+  <symbol id="mesh" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="hybrid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 1 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="M15 17c4-.5 7-2.5 7-5 0-3-4-5-10-5S2 9 2 12c0 2.5 3 4.5 7 5m-3-3 3 3-3 3"/><path d="M12 4v16" stroke-dasharray="1 3"/></symbol>
+  <symbol id="reload" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#top" aria-label="COG4D home"><img src="assets/mark.svg" alt="" width="35" height="38">COG4D</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#demos">Demos</a><a href="#overview">Overview</a><a href="#explorer">4D Explorer</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+  </nav>
+  <div class="resource">
+    <a href="https://github.com/yanglei18/COG4D" target="_blank" rel="noopener" title="Project repository · release planned"><svg><use href="#code"/></svg>Code</a>
+    <a href="assets/COG4D.pdf" class="paper" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Paper<svg class="tiny"><use href="#arrow"/></svg></a>
+    <button id="open-nav" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+<div id="top"></div>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap hero-in">
+    <div class="intro">
+      <div class="conference"><span class="spark"></span>AAAI 2027</div>
+      <h1 id="title">Beyond <br>Observed<br><span>Surfaces</span><span class="visually-hidden">: Grounding Complete Object Geometry in 4D Scene Reconstruction</span></h1>
+      <p class="subtitle">Grounding Complete Object Geometry<br class="wide"> in 4D Scene Reconstruction</p>
+      <p class="summary">One RGB video. One complete shape per object. A shared scale keeps its size consistent as it moves.</p>
+      <div class="cta">
+        <a class="primary" href="#demos">See demos <svg><use href="#right"/></svg></a>
+        <a class="secondary" href="#overview" id="watch"><svg><use href="#play"/></svg>Watch video <span>3:00</span></a>
+      </div>
+    </div>
+    <div class="art">
+      <div class="showcase">
+        <div class="scene-film">
+          <video id="teaser" muted loop playsinline preload="none" poster="assets/hero/scene.webp?v=6" src="assets/hero/scene.mp4?v=6" aria-label="A shuttlecock leaves its tube, from video to a new 3D viewpoint. Poses refined with masks and optical flow."></video>
+          <span id="teaser-title">Input video</span>
+          <button id="teaser-open" hidden>Open in 4D <svg><use href="#arrow"/></svg></button>
+          <button id="teaser-play" data-playing="false" aria-label="Play preview"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
+        </div>
+        <div class="stages" role="group" aria-label="Preview stages">
+          <button data-seek="0" aria-pressed="true">RGB</button><button data-seek="3" aria-pressed="false">Observed</button><button data-seek="5" aria-pressed="false">Completed</button><button data-seek="9" aria-pressed="false">Novel view</button>
+        </div>
+      </div>
+      <div class="orb" id="orb" hidden>
+        <img class="fallback" alt="The reconstructed yellow and blue football" src="assets/hero/cover.webp">
+        <canvas id="ball" tabindex="0" aria-label="Reconstructed ball. Drag or use arrow keys to rotate. Press Space to pause."></canvas>
+        <div class="rotate"><svg><use href="#orbit"/></svg>Drag to rotate</div>
+      </div>
+      <div class="tools" hidden aria-label="Ball display">
+        <div class="switch" role="group" aria-label="Surface style">
+          <button data-mode="points" aria-pressed="false"><svg><use href="#point"/></svg>Points</button>
+          <button data-mode="hybrid" aria-pressed="true"><svg><use href="#hybrid"/></svg>Hybrid</button>
+          <button data-mode="mesh" aria-pressed="false"><svg><use href="#mesh"/></svg>Mesh</button>
+        </div>
+        <button class="round" id="rotate-toggle" data-playing="true" aria-label="Pause rotation"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
+      </div>
+      <div class="art-switch"><span id="art-detail">Two objects · Refined poses</span><button id="art-mode">Rotate a 3D object <svg><use href="#orbit"/></svg></button></div>
+    </div>
+  </div>
+</section>
+<div class="byline wrap">
+  <div class="authors"><span>Lei Yang<sup>1</sup></span> <span>Yingchen Tian<sup>2</sup></span> <span>Li Wang<sup>3</sup></span> <span>Ziying Song<sup>1</sup></span> <span>Shaoqing Xu<sup>4</sup></span> <span>Haibao Yu<sup>5</sup></span> <span>Jiahuan Zhang<sup>6</sup></span> <span>Kaicheng Yu<sup>6*</sup></span> <span>Chen Lv<sup>1*</sup></span></div>
+  <div class="institutes"><span><sup>1</sup>Nanyang Technological University</span> <span><sup>2</sup>Huazhong University of Science and Technology</span> <span><sup>3</sup>Beijing Institute of Technology</span> <span><sup>4</sup>Xiaomi Corporation</span> <span><sup>5</sup>The University of Hong Kong</span> <span><sup>6</sup>Westlake University</span> <span><sup>*</sup>Corresponding authors</span></div>
+</div>
+<section class="wrap block" id="demos" aria-labelledby="reel-heading">
+  <div class="reel-title">
+    <h2 id="reel-heading">Objects in motion</h2>
+    <button id="featured" class="detail-link" title="Show the shuttlecock and tube in three views"><svg><use href="#orbit"/></svg>Badminton · 3 views</button>
+    <button id="inspect-frame" class="detail-link" hidden>View in 4D <svg><use href="#right"/></svg></button>
+    <a id="explore-list" class="detail-link" href="#explorer">4D gallery <svg><use href="#right"/></svg></a>
+  </div>
+  <div class="duo" id="reel-labels"><span>Input video</span><span id="observed-label" hidden>Observed points</span><span id="reel-result">COG4D reconstruction</span></div>
+  <div class="pair">
+    <div id="reel-viewport" tabindex="0" role="group" aria-label="Press Space to play or pause, and the arrow keys to step through frames.">
+      <video id="clip" muted playsinline preload="none" poster="assets/clips/checkout.webp" src="assets/clips/checkout.mp4" aria-label="Synchronized input and reconstruction"></video>
+    </div>
+    <div class="reel-bar">
+      <button id="clip-toggle" data-playing="false" aria-label="Play comparison"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
+      <button id="step-back" aria-label="Previous frame" title="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg></button>
+      <button id="step-next" aria-label="Next frame" title="Next frame"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+      <input id="reel-time" type="range" value="0" min="0" step="1" max="227" aria-label="Demo frame">
+      <span id="reel-clock">001 / 228</span>
+      <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+      <button id="reel-expand" aria-label="Fullscreen comparison"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+  </div>
+  <div class="reel-info">
+    <div class="clip-title"><strong id="reel-name">Checkout</strong><span id="reel-source">Author video</span></div>
+    <p id="reel-note">Watch the carton tilt in the left hand while the right hand lifts the can.</p>
+    <div class="reel-options">
+      <button id="spatial" aria-pressed="false" hidden title="Compare observed and completed geometry from a moving virtual camera"><svg><use href="#orbit"/></svg>Novel view</button>
+      <select id="panel" aria-label="Comparison layout"><option value="both">All views</option><option value="input">Input only</option><option value="result">3D only</option></select>
+      <select id="repeat" aria-label="Playback mode"><option value="all">Play all</option><option value="one">Loop clip</option></select>
+    </div>
+  </div>
+  <p class="view-note" hidden id="view-note">The moving camera shows the same instant in both 3D views. The background comes from the first frame.</p>
+  <div class="clip-choices" role="group" aria-label="Choose a demo">
+    <button data-clip="checkout" data-fps="30" data-count="228" data-scene="" data-fit="Author video" aria-pressed="true" data-note="Watch the carton tilt in the left hand while the right hand lifts the can."><img src="assets/clips/checkout-thumb.webp" width="448" height="168" alt=""><span>Checkout</span><small>Multiple objects</small></button>
+    <button data-clip="paddle" data-spatial data-fps="10" data-count="37" data-scene="paddle" data-fit="Mask + flow" aria-pressed="false" data-note="The left hand closes around the handle. On the right, the reconstructed paddle stays visible beside its case."><img src="assets/clips/paddle-thumb.webp" width="448" height="168" alt=""><span>Paddle &amp; case</span><small>Two objects · Refined</small></button>
+    <button data-clip="plush" data-fps="7" data-count="36" data-scene="plush" data-fit="Refined poses" aria-pressed="false" data-note="Two nearly identical toys start side by side. The robot puts the right one in the basket while the left one stays on the bench."><img src="assets/clips/plush-thumb.webp" width="448" height="168" alt=""><span>Toy pickup</span><small>Three objects · Refined</small></button>
+    <button data-clip="shelf" data-spatial data-fps="8" data-count="32" data-scene="shelf" data-fit="Mask + flow" aria-pressed="false" data-note="Follow the jar up one shelf. The tube and bottle stay in place as the camera moves."><img src="assets/clips/shelf-thumb.webp" width="448" height="168" alt=""><span>Bathroom cabinet</span><small>Three objects · Refined</small></button>
+    <button data-clip="shuttle" data-spatial data-fps="10" data-count="30" data-scene="shuttle" data-fit="Mask + flow" aria-pressed="false" data-note="The shuttlecock clears the rim of the tube. Watch the two shapes separate as the hands move apart."><img src="assets/clips/shuttle-thumb.webp" width="448" height="168" alt=""><span>Badminton</span><small>Two objects · Refined</small></button>
+    <button data-clip="spin" data-spatial data-fps="9" data-count="47" data-scene="spin" data-fit="Refined poses" aria-pressed="false" data-note="Follow the can on top of the red box as the ball moves from behind the can to the front. Try the side view in 4D."><img src="assets/clips/spin-thumb.webp" width="448" height="168" alt=""><span>Turntable</span><small>Three objects · Refined</small></button>
+    <button data-clip="turntable" data-fps="12" data-count="69" data-scene="turntable" data-fit="Mask-guided ball" aria-pressed="false" data-note="The ball passes in front of the red box. This mask-guided fit follows those two objects and omits the can."><img src="assets/clips/turntable-thumb.webp" width="448" height="168" alt=""><span>Ball &amp; box</span><small>Two objects · Refined</small></button>
+    <button data-clip="gripper" data-spatial data-fps="12" data-count="62" data-scene="box" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="As the gripper turns the box, a second viewpoint reveals the narrow side panel."><img src="assets/clips/gripper-thumb.webp" width="448" height="168" alt=""><span>Robot grasp</span><small>One object</small></button>
+    <button data-clip="occlusion" data-spatial data-fps="12" data-count="65" data-scene="occlusion" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="The bottle hides part of the box lid. The view on the right shows the predicted top surface."><img src="assets/clips/occlusion-thumb.webp" width="448" height="168" alt=""><span>Occlusion</span><small>One object</small></button>
+    <button data-clip="rail" data-fps="12" data-count="39" data-scene="rail" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="Follow the blue and yellow panels as the ball rolls along the rails, seen from a second angle."><img src="assets/clips/rail-thumb.webp" width="448" height="168" alt=""><span>Rolling ball</span><small>One object</small></button>
+  </div>
+  <div class="caption reel-footer"><span>Choose a clip to loop it. Step through frames with the arrows.</span><a href="assets/clips/demos.mp4?v=6" download="COG4D-demos.mp4"><svg><use href="#down"/></svg>Download demos</a></div>
+  <details class="sources"><summary>How these demos were made</summary>
+    <p>Checkout is an author-provided video. The other clips use Pi3X for scene geometry. For the cabinet, paddle and badminton clips, we fit the completed meshes to object masks with optical flow and silhouette reprojection. Toy pickup also uses depth to refine placement. Turntable uses a closer crop and three tracks. We refine ball and can orientation using the masks and optical flow. Ball &amp; box shows an earlier two-track run with a mask-guided ball fit. The paper’s benchmark uses π³.</p>
+    <p>All panels show the same instant. For clarity, we slow down the cabinet, badminton and tabletop clips. Toy pickup shows every tenth source frame at 7 fps. The speed control is relative to this presentation.</p>
+  </details>
+</section>
+<section class="wrap block" id="overview">
+  <div class="eyebrow">Overview</div>
+  <div class="heading"><h2>One video.<br>One shape per track.</h2><p>A camera sees only part of a moving object. COG4D estimates its complete shape once, then finds where that same object belongs in each supported frame. Its size stays fixed as its pose changes.</p></div>
+  <div class="film">
+    <video id="film" controls playsinline preload="none" poster="assets/poster.webp?v=6" aria-label="Beyond Observed Surfaces, three-minute research video">
+      <source src="assets/overview.mp4?v=6" type="video/mp4">
+      <track kind="captions" src="assets/overview.vtt?v=6" label="English" srclang="en">
+      <track kind="subtitles" src="assets/overview.zh.vtt?v=6" label="简体中文" srclang="zh-Hans">
+    </video>
+    <button id="film-play" aria-label="Play introduction"><svg><use href="#play"/></svg></button>
+  </div>
+  <div class="film-caption" hidden>
+    <span id="caption-line" lang="en"></span>
+    <label>Subtitles
+      <select id="subtitle-language" aria-label="Subtitles below video">
+        <option value="">Off</option>
+        <option value="en">English</option>
+        <option value="zh-Hans">简体中文</option>
+      </select>
+    </label>
+  </div>
+  <button id="film-inspect" class="detail-link" hidden>Inspect the matches in frame 027 <svg><use href="#right"/></svg></button>
+  <div class="chapters">
+    <button data-start="0">00:00 <b>Checkout</b></button>
+    <button data-start="20">00:20 <b>Framework</b></button>
+    <button data-start="40">00:40 <b>Completion</b></button>
+    <button data-start="60">01:00 <b>Grounding</b></button>
+    <button data-start="90">01:30 <b>Matches</b></button>
+    <button data-start="110">01:50 <b>Three objects</b></button>
+    <button data-start="120">02:00 <b>Shape</b></button>
+    <button data-start="130">02:10 <b>Placement</b></button>
+    <button data-start="140">02:20 <b>Scale</b></button>
+    <button data-start="150">02:30 <b>Everyday scenes</b></button>
+    <button data-start="160">02:40 <b>Limits</b></button>
+    <a href="assets/overview.mp4?v=6" download="COG4D.mp4"><svg><use href="#down"/></svg> MP4</a>
+  </div>
+</section>
+<section class="wrap block" id="explorer">
+  <div class="heading"><h2>4D Explorer</h2><p>Choose an object and turn on Paths to follow its motion. Drag the Compare slider to see which surfaces the camera saw and which ones COG4D filled in.</p></div>
+  <div class="viewer" id="viewer">
+    <div class="strip">
+      <label>Scene<select id="sequence" aria-label="Scene"><option value="shelf">Cabinet</option><option value="paddle">Paddle &amp; case</option><option value="shuttle">Badminton</option><option value="plush">Toy pickup</option><option value="spin">Turntable</option><option value="turntable">Ball &amp; box</option><option value="box">Robot grasp</option><option value="occlusion">Occlusion</option><option value="rail">Rolling ball</option></select></label>
+      <label>Geometry<select id="layer" aria-label="Geometry"><option value="mesh">Mesh</option><option value="complete">Surface points</option><option value="observed">Observed</option></select></label>
+      <button id="environment" aria-pressed="true" title="Toggle first-frame environment">Scene</button>
+      <button id="home-view" title="Reset view" aria-label="Reset view"><svg><use href="#reload"/></svg><span>Reset view</span></button>
+    </div>
+    <div id="stage">
+      <canvas id="cloud" tabindex="0"></canvas>
+      <div id="split" hidden>
+        <span>Observed</span><span>Completed</span>
+        <div id="divider"><input type="range" min="0" max="100" value="50" aria-label="Observed share of the view" aria-valuetext="50 percent"><span aria-hidden="true">‹ ›</span></div>
+      </div>
+      <span id="status" role="status">Loading scene…</span>
+      <span id="points-note" hidden></span>
+    </div>
+    <div class="views" role="group" aria-label="Viewpoint">
+      <button id="compare-layers" aria-pressed="false" aria-controls="split"><svg><use href="#hybrid"/></svg>Compare</button>
+      <button data-view="front" aria-pressed="true">Front</button><button data-view="side" aria-pressed="false">Side</button><button data-view="overhead" aria-pressed="false">Top</button><button data-view="back" aria-pressed="false">Back</button>
+      <button id="spin" aria-pressed="false"><svg><use href="#orbit"/></svg>Orbit</button>
+    </div>
+    <div class="scrub">
+      <button id="motion" data-playing="true" aria-label="Pause playback"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
+      <input id="time" type="range" value="0" min="0" max="31" aria-label="Frame">
+      <span id="frame">001 / 032</span>
+    </div>
+  </div>
+  <div class="caption"><span><svg><use href="#orbit"/></svg> Drag to orbit · Scroll or pinch to zoom</span><button id="back-to-clip" class="detail-link">See this video frame <svg><use href="#right"/></svg></button></div>
+  <p class="note" id="scene-info"></p>
+</section>
+<section class="wrap block" id="method">
+  <div class="eyebrow">Method</div>
+  <div class="heading"><h2>How COG4D works</h2><p>COG4D reconstructs the visible environment and completes each tracked object once. Across frames, the object keeps its shape and scale while its pose changes.</p></div>
+  <div class="framework-controls" role="group" aria-label="Zoom into Figure 2" hidden>
+    <button aria-pressed="true" data-crop="0 0 3200 1258">Full figure</button>
+    <button aria-pressed="false" data-crop="418 0 865 782">01 · Decompose</button>
+    <button aria-pressed="false" data-crop="418 812 865 446">02 · Complete</button>
+    <button aria-pressed="false" data-crop="1333 0 1334 1258">03 · Ground</button>
+  </div>
+  <figure id="framework">
+    <div class="framework-view"><img loading="lazy" src="assets/paper/framework.png" width="3200" height="1258" alt="Figure 2. COG4D decomposes the video, completes tracked objects, and grounds them in the reconstructed scene."></div>
+    <figcaption aria-live="polite">
+      <p hidden>Select a stage to enlarge it.</p>
+      <div hidden><h3>Object-aware scene decomposition</h3><p>SAM 3 tracks object masks across the video. π³ gives each pixel a 3D position in the scene. The masks separate the visible parts of each object from the surrounding environment.</p></div>
+      <div hidden><h3>Track-level object completion</h3><p>COG4D ranks frames by the number of valid 3D points inside the mask. SAM 3D uses a selected reference frame to generate one complete shape in the object’s own coordinates.</p></div>
+      <div hidden><h3>Correspondence-guided object grounding</h3><p>MASt3R matches each observation to candidate views of the shape. COG4D alternates between choosing sets of 3D matches and refining one shared scale and a pose for each supported frame.</p></div>
+    </figcaption>
+  </figure>
+  <div class="framework-links">
+    <button id="watch-stage" class="detail-link"><svg><use href="#play"/></svg>Watch framework · 00:20</button>
+    <a href="assets/COG4D.pdf#page=4" class="detail-link" target="_blank" rel="noopener">Open Figure 2 in the paper <svg><use href="#arrow"/></svg></a>
+  </div>
+  <div class="match-intro"><h3>From pixel matches to 3D pairs</h3><p>The video pointmap gives the scene position of a matched pixel. The render index identifies its partner on the canonical shape. Select a match below to compare their coordinates.</p></div>
+  <div class="match-box">
+    <div id="matches">
+      <img loading="lazy" src="assets/matches/observation.jpg" alt="Segmented observation with a missing patch">
+      <img loading="lazy" src="assets/matches/render.jpg" alt="Candidate rendering of the red box">
+      <svg id="lines" viewBox="0 0 904 330" aria-hidden="true"></svg>
+    </div>
+    <div class="duo"><span>Masked observation</span><span>Candidate rendering</span></div>
+    <div class="match-foot"><span>Box spin · frame 75 · 12 selected matches</span><button id="links" aria-pressed="true">Hide matches</button></div>
+    <div id="inspect" hidden>
+      <div class="choose"><label for="match-id">Inspect a match</label><input id="match-id" type="range" min="1" max="12" value="2"><output for="match-id" id="match-number">02 / 12</output></div>
+      <div class="point-data" aria-live="polite">
+        <div><small id="observed-xy"></small><strong>Scene point</strong><code id="scene-xyz"></code></div>
+        <div><small id="render-xy"></small><strong id="canonical-index"></strong><code id="canonical-xyz"></code></div>
+      </div>
+      <p>The two points use different coordinate systems. Grounding finds the scale and pose that bring many such pairs into alignment.</p>
+    </div>
+  </div>
+  <div class="match-intro" id="grounding">
+    <h3>Why share one scale?</h3>
+    <p>Watch the box as it turns. When only its narrow side is visible, an independent fit can shrink it. Fitting the track together lets clearer views constrain its size throughout the turn.</p>
+  </div>
+  <div class="scale-demo">
+    <div class="scale-labels"><span>Input video</span><span>Frame-wise</span><span>Track-level</span></div>
+    <video id="fit-video" preload="none" muted loop playsinline poster="assets/grounding/start.webp" src="assets/grounding/comparison.mp4" aria-label="The same box fitted per frame and jointly over its track"></video>
+    <div class="scale-key"><span>Relative scale</span><span>Frame-wise <b id="local-fit">—</b></span><span>Shared <b id="shared-fit">—</b></span></div>
+    <div class="plot">
+      <svg viewBox="0 0 1000 78" preserveAspectRatio="none" role="img" aria-label="The independent scale fluctuates early in the clip while the shared scale stays constant.">
+        <path id="local-line"/><path id="shared-line"/><path id="fit-cursor" d="M0 0V78"/>
+      </svg>
+      <input type="range" min="0" max="150" step="1" value="0" id="fit-time" aria-label="Scrub along the scale curves">
+    </div>
+    <div class="reel-bar">
+      <button id="fit-play" data-playing="false" aria-label="Play fit comparison"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
+      <span id="fit-clock">001 / 151</span>
+      <button data-jump="10">Narrow side</button><button data-jump="55">Front face</button>
+    </div>
+  </div>
+  <div class="fit-selection" hidden>
+    <span>Selected match set</span><span id="local-choice"></span><span id="joint-choice"></span>
+    <button id="next-choice" class="detail-link">Next difference <svg><use href="#right"/></svg></button>
+  </div>
+  <div class="match-actions">
+    <button id="show-pairs" aria-expanded="false" aria-controls="proposal-panel"><svg><use href="#point"/></svg><span>Inspect this frame</span></button>
+    <button id="frame-27" class="detail-link">Frame 027 from the film <svg><use href="#right"/></svg></button>
+  </div>
+  <div id="proposal-panel" hidden>
+    <div class="proposal-top">
+      <h4>Which matches did each solver choose?</h4>
+      <button id="toggle-rays" aria-pressed="true">Hide matches</button>
+    </div>
+    <div id="proposal-grid"></div>
+    <p id="proposal-readout" aria-live="polite"></p>
+    <button id="replay-27" class="detail-link" hidden><svg><use href="#play"/></svg>Watch this example at 01:30</button>
+  </div>
+  <p class="note fit-note">Both solvers use the same mesh and the same available matches from up to three views (A, B, C). They choose different match sets in <strong>24 of 151 frames</strong> in this Pi3X replay. The plot shows scale relative to the joint fit (1.00×). The box can still face the wrong way early in the turn.</p>
+</section>
+<section class="wrap block" id="results">
+  <div class="eyebrow">Controlled comparisons · Paper</div>
+  <div class="heading"><h2>Shape quality and<br>scene placement.</h2><p>Object-aligned evaluation isolates surface quality. Scene-grounded evaluation aligns the scene once, so errors in scale, position and orientation still count.</p></div>
+  <div class="charts">
+    <article><small>Multi-Object · OA at 1 cm</small><h3>Object geometry</h3>
+      <p>Observed foreground <b>0.5071</b></p><div class="track"><i style="--w:50.71%"></i></div>
+      <p>Complete canonical geometry <b>0.9174</b></p><div class="track highlight"><i style="--w:91.74%"></i></div>
+    </article>
+    <article><small>Multi-Object · SG at 3 cm</small><h3>Scene grounding</h3>
+      <p>Frame-wise grounding <b>0.6770</b></p><div class="track"><i style="--w:67.70%"></i></div>
+      <p>Track-Level Joint Grounding <b>0.8939</b></p><div class="track highlight"><i style="--w:89.39%"></i></div>
+    </article>
+  </div>
+  <a class="detail-link replay-link" href="#grounding">Replay the two fits side by side <svg><use href="#arrow"/></svg></a>
+  <p class="note">F-score ↑ · In the grounding comparison, both solvers use the same completed shapes and candidate correspondences. OA covers all supported reference surfaces. It does not isolate surfaces unseen throughout the video.</p>
+  <table>
+    <caption>Benchmark F-scores</caption>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">OA F-score</th><th scope="col">SG F-score</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Multi-Object · 4DPM</th><td>0.7948 <small>1 cm</small></td><td>0.7298 <small>3 cm</small></td></tr>
+      <tr class="ours"><th scope="row">Multi-Object · Ours</th><td>0.9174 <small>1 cm</small></td><td>0.8939 <small>3 cm</small></td></tr>
+      <tr><th scope="row">RH20T · Ours</th><td>0.9095 <small>1 cm</small></td><td>0.8954 <small>3 cm</small></td></tr>
+      <tr><th scope="row">V2X-Real · Ours</th><td>0.8827 <small>20 cm</small></td><td>0.7939 <small>40 cm</small></td></tr>
+    </tbody>
+  </table>
+  <p class="note">All methods receive the same RGB stream. Only the evaluator uses additional cameras and sensors to build the reference geometry. Missing predictions and failed alignments score zero.</p>
+  <div class="comparison" id="comparison">
+    <h3>Look closer across time</h3>
+    <p class="note">Step through four moments from the paper. Compare the same object as the view changes or the robot moves in front of it.</p>
+    <div class="strip">
+      <label>Scene<select id="figure"><option value="1">RH20T · Shovel</option><option value="2">RH20T · Button</option><option value="3">V2X-Real · Car</option></select></label>
+      <label>Compare<select id="baseline"><option value="0">π³ foreground</option><option value="1">St4RTrack</option><option value="2">4DPM</option></select></label>
+    </div>
+    <div class="triptych">
+      <figure><div></div><figcaption>Input video</figcaption></figure>
+      <figure><div></div><figcaption id="baseline-name">π³ foreground</figcaption></figure>
+      <figure><div></div><figcaption>COG4D</figcaption></figure>
+    </div>
+    <div class="match-foot">
+      <div class="moments" role="group" aria-label="Timestamp"><button aria-pressed="true">01</button><button aria-pressed="false">02</button><button aria-pressed="false">03</button><button aria-pressed="false">04</button></div>
+      <a class="detail-link" id="source-figure" target="_blank" rel="noopener" href="assets/COG4D.pdf#page=12">Figure S1 <svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="wrap block" id="citation">
+  <div class="eyebrow">Citation</div>
+  <div class="cite-head"><h2>BibTeX</h2><button id="copy"><svg><use href="#copy-icon"/></svg><span aria-live="polite">Copy citation</span></button></div>
+  <pre id="bib">@inproceedings{yang2027cog4d,
+  title     = {Beyond Observed Surfaces: Grounding Complete Object Geometry in {4D} Scene Reconstruction},
+  author    = {Yang, Lei and Tian, Yingchen and Wang, Li and Song, Ziying and Xu, Shaoqing and
+               Yu, Haibao and Zhang, Jiahuan and Yu, Kaicheng and Lv, Chen},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="32">COG4D</a><div><a href="assets/COG4D.pdf">Paper &amp; supplement</a><a href="https://github.com/yanglei18/COG4D">Code · planned release</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

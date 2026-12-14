@@ -1,0 +1,46 @@
+#viewer .instance-bar{
+  display:flex;align-items:center;gap:14px;min-height:48px;padding:6px 24px;
+  background:#0b1523;border-block:1px solid #c3e7ff12;color:#a9bcd3;font-size:13px;
+}
+#viewer .instance-list:not([hidden]){display:flex;align-items:center;gap:5px}
+#viewer .instance-bar button,#viewer .instance-list span{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:6px 11px;min-height:34px;border:1px solid transparent;border-radius:8px;
+  font-weight:650;white-space:nowrap;color:#c6d5e7;
+}
+#viewer .instance-list .track-label::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--track-color);box-shadow:0 0 7px color-mix(in srgb,var(--track-color) 32%,transparent);
+}
+#viewer .instance-bar button[aria-pressed=true]{
+  color:#f6fbff;background:#1b3047;border-color:#abcff32b;
+}
+#viewer .instance-bar button:hover{color:white;border-color:#a8cbef4d}
+#viewer #paths{margin-left:auto;border-color:#c3e7ff2b}
+#viewer .path-key:not([hidden]){display:flex;align-items:center;gap:7px;margin-left:auto;font-size:12px}
+#viewer .path-key i{width:18px;border-top:2px solid currentColor;margin-left:8px}
+#viewer .path-key i+i{border-top-style:dashed}
+#viewer .path-key:not([hidden])+#paths{margin-left:0}
+#viewer #paths svg{width:16px;height:16px}
+#viewer #paths[aria-pressed=true]{color:var(--aqua);border-color:#6cfbea66;background:#123039}
+#viewer .center-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#viewer #stage{background:radial-gradient(ellipse at 50% 54%,#1b3046,#0c1726 96%)}
+@media(max-width:840px){
+  #viewer .path-key:not([hidden]){display:none}
+  #viewer .path-key:not([hidden])+#paths{margin-left:auto}
+}
+@media(max-width:720px){
+  #viewer .instance-bar{padding:5px 9px;gap:4px;min-height:45px;font-size:12px}
+  #viewer .instance-title{display:none}
+  #viewer .instance-list:not([hidden]){gap:1px}
+  #viewer .instance-bar button,#viewer .instance-list span{padding:5px 7px;gap:5px}
+  #viewer .instance-shared{padding-left:5px}
+}
+@media(max-width:405px){
+  #viewer .instance-bar{font-size:11px;padding-inline:6px;gap:2px}
+  #viewer .instance-bar button,#viewer .instance-list span{padding-inline:5px;gap:4px}
+  #viewer .instance-list .track-label::before{width:6px;height:6px}
+}
+@media(max-width:349px){
+  #viewer #paths svg{display:none}
+}

@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.470 --> 00:00:04.711
+One camera. Two hands, each holding a different object.
+
+00:00:04.946 --> 00:00:07.940
+Can we recover both shapes as they move?
+
+00:00:10.470 --> 00:00:14.710
+The hand hides part of the jar, leaving a gap in the points.
+
+00:00:14.945 --> 00:00:17.793
+Complete the shape, and we can look around it.
+
+00:00:20.470 --> 00:00:24.392
+Follow the mug through the three stages of COG4D.
+
+00:00:24.627 --> 00:00:29.684
+We separate it from the scene, complete its shape, then place it back in motion.
+
+00:00:30.470 --> 00:00:33.870
+First, SAM 3 tracks each object in the video.
+
+00:00:34.105 --> 00:00:39.667
+The masks split the 3D points into the environment and the visible parts of each object.
+
+00:00:40.470 --> 00:00:43.082
+Next, we pick one reference frame.
+
+00:00:43.317 --> 00:00:48.825
+For this box, frame 91 has strong 3D support inside the mask.
+
+00:00:50.470 --> 00:00:54.396
+SAM 3D takes the reference image, mask and pointmap.
+
+00:00:54.631 --> 00:00:58.979
+It predicts one complete shape that we reuse in every frame.
+
+00:01:00.470 --> 00:01:04.158
+The third stage is grounding. Where does the object belong?
+
+00:01:04.393 --> 00:01:08.801
+We render several views and match each one to the video.
+
+00:01:10.470 --> 00:01:13.199
+MASt3R finds pairs of matching pixels.
+
+00:01:13.434 --> 00:01:18.892
+On the rendered side, a stored index points back to the original 3D shape.
+
+00:01:20.470 --> 00:01:24.782
+On the video side, the pointmap gives us a position in the scene.
+
+00:01:25.017 --> 00:01:28.915
+Each image match now links two 3D points.
+
+00:01:30.470 --> 00:01:35.167
+For this narrow view of the box, three renders give us three sets of matches.
+
+00:01:35.402 --> 00:01:39.648
+This frame alone favors set B. The full track favors set A.
+
+00:01:40.470 --> 00:01:44.986
+We fit one scale across the track and a pose per supported frame.
+
+00:01:45.221 --> 00:01:49.206
+We then use those estimates to select matches again.
+
+00:01:50.320 --> 00:01:53.579
+The robot places the first plush toy in the basket.
+
+00:01:55.220 --> 00:01:58.743
+These refined fits show the ball, the box and the can.
+
+00:02:00.470 --> 00:02:03.952
+To evaluate shape, we align each object separately.
+
+00:02:04.187 --> 00:02:09.683
+Completion raises the object-aligned F-score from 0.51 to 0.92.
+
+00:02:10.470 --> 00:02:13.825
+To test placement, we align the whole scene only once.
+
+00:02:14.060 --> 00:02:19.680
+Joint grounding raises the scene F-score from 0.68 to 0.89.
+
+00:02:20.470 --> 00:02:24.658
+In a separate replay, fitting each frame alone shrinks the box.
+
+00:02:24.893 --> 00:02:29.686
+Joint grounding keeps one scale, though the orientation can still be wrong.
+
+00:02:30.470 --> 00:02:33.816
+Watch the two hands lift the paddle and its case.
+
+00:02:34.800 --> 00:02:39.607
+Here, the jar changes shelves while the other two objects stay put.
+
+00:02:40.470 --> 00:02:41.633
+There are limits.
+
+00:02:41.868 --> 00:02:47.734
+Hidden surfaces are predictions, and without a supported match we leave the object out of that frame.
+
+00:02:50.470 --> 00:02:53.311
+The shuttlecock and the tube move apart.
+
+00:02:55.030 --> 00:02:58.372
+From a new viewpoint, compare the points and the meshes.
