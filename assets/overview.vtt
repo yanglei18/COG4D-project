@@ -54,11 +54,11 @@ On the video side, the pointmap gives us a position in the scene.
 00:01:25.017 --> 00:01:28.915
 Each image match now links two 3D points.
 
-00:01:30.470 --> 00:01:35.167
-For this narrow view of the box, three renders give us three sets of matches.
+00:01:30.350 --> 00:01:34.999
+In frame twenty-eight, three rendered views give us three sets of matches.
 
-00:01:35.402 --> 00:01:39.648
-This frame alone favors set B. The full track favors set A.
+00:01:35.220 --> 00:01:39.794
+This frame alone favors set B. Joint grounding selects set C.
 
 00:01:40.470 --> 00:01:44.986
 We fit one scale across the track and a pose per supported frame.
@@ -84,11 +84,11 @@ To test placement, we align the whole scene only once.
 00:02:14.060 --> 00:02:19.680
 Joint grounding raises the scene F-score from 0.68 to 0.89.
 
-00:02:20.470 --> 00:02:24.658
-In a separate replay, fitting each frame alone shrinks the box.
+00:02:20.360 --> 00:02:24.856
+In this excerpt, the scale changes when we fit each frame separately.
 
-00:02:24.893 --> 00:02:29.686
-Joint grounding keeps one scale, though the orientation can still be wrong.
+00:02:25.030 --> 00:02:29.769
+Joint grounding uses one scale for the entire object track.
 
 00:02:30.470 --> 00:02:33.816
 Watch the two hands lift the paddle and its case.

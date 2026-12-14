@@ -75,7 +75,7 @@
     showFilm();
   };
   cover.onclick=()=>showFilm();
-  el('replay-27').onclick=()=>showFilm(90);
+  el('replay-28').onclick=()=>showFilm(90);
   film.onplay=()=>{cover.hidden=true};
   new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting && !fullscreen() && !film.paused)film.pause();

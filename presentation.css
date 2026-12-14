@@ -32,15 +32,15 @@
 #overview .chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 16px}
 #overview .chapters button{text-align:left;font-size:13px;white-space:nowrap}
 #overview .chapters a{color:var(--aqua)}
-#film-inspect,#replay-27{display:flex;align-items:center;gap:7px;margin:12px 0 0;color:var(--aqua);font-size:13px}
+#film-inspect,#replay-28{display:flex;align-items:center;gap:7px;margin:12px 0 0;color:var(--aqua);font-size:13px}
 #overview #film-inspect{margin:0 0 0 auto}
-#film-inspect svg,#replay-27 svg{width:15px;height:15px}
+#film-inspect svg,#replay-28 svg{width:15px;height:15px}
 #explorer .heading{align-items:center}
 #viewer #stage{max-height:calc(100svh - 342px);min-height:235px}
 #viewer #cloud:focus-visible{outline-offset:-3px}
 .match-actions,.proposal-top,.proposal-top button,.match-actions button{display:flex;align-items:center;justify-content:space-between;gap:11px}
 .match-actions{margin-top:16px;flex-wrap:wrap}
-#method #frame-27{margin:0}
+#method #frame-28{margin:0}
 #proposal-panel{margin-top:18px;min-height:245px;padding:18px;border:1px solid var(--line);background:#0b1421;border-radius:16px;scroll-margin-top:20px}
 .proposal-top h4{font-size:clamp(16px,1.5vw,22px);line-height:1.3;letter-spacing:-.02em;margin:0}
 #toggle-rays{font-size:13px;color:var(--aqua);white-space:nowrap}
@@ -50,10 +50,9 @@
 #proposal-grid[data-count="2"]{max-width:840px;margin-inline:auto}
 .fit-selection{scroll-margin-top:22px}
 .fit-heading{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
-#fit-range{background:#111f31;color:#cbdfed;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px}
-#fit-range:hover{border-color:var(--aqua)}
+.fit-heading span{font:13px var(--mono);color:var(--muted)}
 @media(max-width:600px){
- #fit-range{font-size:12px;padding:6px 8px}
+ .fit-heading span{font-size:12px}
  #grounding p{font-size:14px;margin-top:10px}
 }
 #proposal-grid figure{margin:0;border-radius:12px;overflow:hidden;background:#030911;border:1px solid #cadbf321}
@@ -101,7 +100,7 @@
  #spatial svg{width:14px}
  #viewer #stage{max-height:56svh}
  .view-note,#proposal-readout,.fit-note{font-size:12px}
- .match-actions button,#method #frame-27,#method #show-pairs{font-size:12px;padding:8px 5px;gap:4px}
+ .match-actions button,#method #frame-28,#method #show-pairs{font-size:12px;padding:8px 5px;gap:4px}
  #proposal-panel{padding:13px}
  .proposal-top h4{font-size:15px}
  #proposal-grid{grid-template-columns:1fr;gap:9px;min-height:0}
@@ -121,7 +120,7 @@
  #spatial svg,.match-actions svg{display:none}
  #spatial,.reel-options select{font-size:11px;white-space:nowrap}
  .match-actions{gap:4px}
- #method #show-pairs,#method #frame-27{font-size:11px}
+ #method #show-pairs,#method #frame-28{font-size:11px}
 }
 @media(max-height:530px){
  #viewer #stage{min-height:30svh}

@@ -232,93 +232,57 @@
     center(pair);
   });
 
-  const fit=el('fit-video'),time=el('fit-time'),range=el('fit-range');
-  // Frame numbers in the graph, film links and candidate viewer always refer to
-  // the original track. The excerpt changes playback speed, never the samples.
-  const ranges={
-    turn:{start:27,count:58,fps:12,file:'turn',poster:'turn'},
-    full:{start:0,count:151,fps:24,file:'comparison',poster:'start'}
-  };
-  let data,shown=-1,part=ranges.turn;
-  range.value='turn';
-  const includesFrame=(segment,i)=>i>=segment.start && i<segment.start+segment.count;
+  // Public frame numbers refer to the source video. The clip and arrays start at zero.
+  const fit=el('fit-video'), time=el('fit-time');
+  const firstFrame=+time.min, fitCount=+time.max-firstFrame+1, fitFps=12;
+  const {framewise,shared,choices:selections}=window.cog4dTurn;
+  const plotX=i=>i/(fitCount-1)*1000;
+  const plotY=v=>39-260*(v/shared-1);
+  el('local-line').setAttribute('d',framewise.map((v,i)=>(i?'L':'M')+plotX(i)+' '+plotY(v)).join(' '));
+  el('shared-line').setAttribute('d','M0 39H1000');
+  el('shared-fit').textContent='1.00×';
+  const selection=el('local-choice').parentElement;
+  selection.hidden=false;
+  let shown=-1;
   function showFit(){
-    const i=part.start+frameOf(fit,part.fps,part.count);
+    const i=frameOf(fit,fitFps,fitCount);
     if(shown===i)return;
     shown=i;
-    time.value=i;
-    time.setAttribute('aria-valuetext','Frame '+(i+1)+' of 151');
-    el('fit-clock').textContent=stamp(i,151);
-    el('fit-cursor').setAttribute('transform','translate('+(i/150*1000)+' 0)');
-    if(data){
-      el('local-fit').textContent=(data.framewise[i]/data.joint[0]).toFixed(2)+'×';
-      el('shared-fit').textContent=(data.joint[i]/data.joint[0]).toFixed(2)+'×';
-      const [a,b]=data.choices[i];
-      el('local-choice').textContent='Frame-wise '+('ABC'[a]);
-      el('joint-choice').textContent='Track-level '+('ABC'[b]);
-      el('local-choice').parentElement.classList.toggle('changed',a!==b);
-    }
+    time.value=firstFrame+i;
+    const label='Frame '+pad(firstFrame+i);
+    time.setAttribute('aria-valuetext',label);
+    el('fit-clock').textContent=label;
+    el('fit-cursor').setAttribute('transform','translate('+plotX(i)+' 0)');
+    el('local-fit').textContent=(framewise[i]/shared).toFixed(2)+'×';
+    const [a,b]=selections[i];
+    el('local-choice').textContent='Frame-wise '+('ABC'[a]);
+    el('joint-choice').textContent='Track-level '+('ABC'[b]);
+    selection.classList.toggle('changed',a!==b);
   }
   const compare=preview(fit,el('fit-play'),'fit comparison',showFit);
-  function setRange(name,i){
-    if(ranges[name]!==part){
-      part=ranges[name];
-      range.value=name;
-      fit.poster='assets/grounding/'+part.poster+'.webp';
-      fit.src='assets/grounding/'+part.file+'.mp4';
-      fit.preload='auto';
-      fit.load();
-    }
-    compare.seek((i-part.start+.1)/part.fps);
-  }
-  range.onchange=()=>{
-    const play=!fit.paused;
-    compare.run(false);
-    setRange(range.value,ranges[range.value].start);
-    inspect();
-    compare.run(play);
-  };
+  showFit();
   function inspect(){
-    if(!data || shown<0 || !fit.paused)return;
+    if(!fit.paused)return;
+    showFit();
     window.dispatchEvent(new CustomEvent('match-frame',{detail:{
-      index:shown, choices:data.choices[shown],
-      scale:data.framewise[shown]/data.joint[shown]
+      index:firstFrame+shown-1, choices:selections[shown], scale:framewise[shown]/shared
     }}));
   }
   fit.addEventListener('seeked',inspect);
   fit.addEventListener('pause',inspect);
-  window.addEventListener('inspect-fit',e=>{
-    if(Number.isInteger(e.detail))jump(e.detail);
-    else compare.run(false);
-    showFit();
-    inspect();
-  });
-  function jump(i){
+  function jump(frame){
     compare.run(false);
-    setRange(includesFrame(part,i)?range.value:'full',i);
+    if(frame>=firstFrame && frame<=+time.max)compare.seek((frame-firstFrame+.1)/fitFps);
     inspect();
   }
+  window.addEventListener('inspect-fit',e=>jump(e.detail));
   time.oninput=()=>jump(+time.value);
   all('[data-jump]').forEach(b=>b.onclick=()=>jump(+b.dataset.jump));
   el('next-choice').onclick=()=>{
-    const n=data.choices.length;
-    for(let j=1;j<=n;j++){
-      const next=(shown+j)%n;
-      const [a,b]=data.choices[next];
-      if(a!==b){jump(next);break}
+    for(let j=1;j<=fitCount;j++){
+      const next=(shown+j)%fitCount;
+      const [a,b]=selections[next];
+      if(a!==b){jump(firstFrame+next);break}
     }
   };
-  fetch('assets/grounding/scales.json?v=6').then(r=>r.json()).then(values=>{
-    data=values;
-    const curve=series=>series.map((v,i)=>(i?'L':'M')+(i/150*1000)+' '+(74-60*v/data.joint[0])).join(' ');
-    el('local-line').setAttribute('d',curve(data.framewise));
-    el('shared-line').setAttribute('d',curve(data.joint));
-    el('local-choice').parentElement.hidden=false;
-    shown=-1;
-    showFit();
-    inspect();
-  }).catch(()=>{
-    document.querySelector('.scale-key').hidden=true;
-    document.querySelector('.plot').classList.add('no-plot');
-  });
 })();

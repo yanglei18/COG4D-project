@@ -4,7 +4,7 @@
   const folder='assets/grounding/views/';
   const panel=el('proposal-panel'), grid=el('proposal-grid'), label=el('proposal-readout');
   const open=el('show-pairs'),lines=el('toggle-rays');
-  let pending, version=0, current, cards=[];
+  let version=0, current, cards=[];
   function setPanel(state){
     panel.hidden=!state;
     open.setAttribute('aria-expanded',String(state));
@@ -21,14 +21,17 @@
     }
   }
   open.onclick=()=>panel.hidden ? request() : setPanel(false);
-  el('frame-27').onclick=()=>request(26);
+  const firstFrame=+el('fit-time').min;
+  el('frame-28').onclick=()=>request(firstFrame);
   el('film-inspect').onclick=()=>{
     el('film').pause();
-    request(26);
+    request(firstFrame);
   };
-  const target=Number(new URLSearchParams(location.search).get('fit'));
-  if(location.hash==='#grounding' && Number.isInteger(target) && target>=1 && target<=151){
-    window.addEventListener('load',()=>requestAnimationFrame(()=>request(target-1)),{once:true});
+  const requested=Number(new URLSearchParams(location.search).get('fit'));
+  // Keep the old film link pointing to the current example.
+  const target=requested===27 ? firstFrame : requested;
+  if(location.hash==='#grounding' && Number.isInteger(target) && target>=firstFrame && target<=+el('fit-time').max){
+    window.addEventListener('load',()=>requestAnimationFrame(()=>request(target)),{once:true});
   }
   el('fit-video').addEventListener('play',()=>setPanel(false));
   function draw({canvas,obs,render,pairs}){
@@ -71,13 +74,12 @@
     const {index:i,choices:[a,b],scale}=e.detail;
     if(panel.hidden || current===i)return;
     current=i;
-    el('replay-27').hidden=i!==26;
+    el('replay-28').hidden=i+1!==firstFrame;
     const ticket=++version;
     grid.classList.add('waiting');
     label.textContent='Loading frame '+(i+1)+'…';
     try{
-      pending??=fetch(folder+'pairs.json').then(r=>r.json());
-      const options=(await pending)[i];
+      const options=window.cog4dTurn.pairs[i];
       const ids=Object.keys(options).map(Number);
       const [obs,...renders]=await Promise.all(['obs',...ids].map(n=>load(i+'/'+n)));
       if(ticket!==version)return;
@@ -113,7 +115,7 @@
         ' The independent scale is '+scale.toFixed(2)+'× the shared scale. Each pair shows the masked input (left) and a candidate render (right), with a sample of the matches.';
     }catch{
       if(ticket!==version)return;
-      grid.replaceChildren();pending=null;current=null;
+      grid.replaceChildren();current=null;
       label.textContent='Could not load this frame. Select another frame or try again.';
     }finally{
       if(ticket===version)grid.classList.remove('waiting');
