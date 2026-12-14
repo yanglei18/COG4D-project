@@ -22,9 +22,9 @@
   <link rel="preload" href="assets/vendor/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="main.css?v=6">
   <link rel="stylesheet" href="explorer-v6.css?v=6">
-  <link rel="stylesheet" href="presentation.css?v=6">
+  <link rel="stylesheet" href="presentation.css?v=6.1">
   <script defer src="page.js?v=6"></script>
-  <script defer src="demos.js?v=6"></script>
+  <script defer src="demos.js?v=6.1"></script>
   <script defer src="explorer.js?v=6"></script>
   <script defer src="matches.js?v=6"></script>
 </head>
@@ -264,23 +264,30 @@
     </div>
   </div>
   <div class="match-intro" id="grounding">
-    <h3>Why share one scale?</h3>
-    <p>Watch the box as it turns. When only its narrow side is visible, an independent fit can shrink it. Fitting the track together lets clearer views constrain its size throughout the turn.</p>
+    <div class="fit-heading">
+      <h3>Why share one scale?</h3>
+      <select id="fit-range" aria-label="Comparison playback range">
+        <option value="turn">Box turn · 028–085</option>
+        <option value="full">Full track · 001–151</option>
+      </select>
+    </div>
+    <p>As the box turns from frame 028 to 036, the frame-wise scale rises from 0.93× to 1.11×. COG4D fits one scale across the track, so the box keeps its size as it turns.</p>
   </div>
   <div class="scale-demo">
     <div class="scale-labels"><span>Input video</span><span>Frame-wise</span><span>Track-level</span></div>
-    <video id="fit-video" preload="none" muted loop playsinline poster="assets/grounding/start.webp" src="assets/grounding/comparison.mp4" aria-label="The same box fitted per frame and jointly over its track"></video>
+    <video id="fit-video" preload="none" muted loop playsinline poster="assets/grounding/turn.webp" src="assets/grounding/turn.mp4" aria-label="The same box fitted per frame and jointly over its track"></video>
     <div class="scale-key"><span>Relative scale</span><span>Frame-wise <b id="local-fit">—</b></span><span>Shared <b id="shared-fit">—</b></span></div>
     <div class="plot">
       <svg viewBox="0 0 1000 78" preserveAspectRatio="none" role="img" aria-label="The independent scale fluctuates early in the clip while the shared scale stays constant.">
-        <path id="local-line"/><path id="shared-line"/><path id="fit-cursor" d="M0 0V78"/>
+        <rect id="fit-window" x="180" width="380" height="78" fill="#6cfbea" opacity=".07"/>
+        <path id="local-line"/><path id="shared-line"/><path id="fit-cursor" d="M0 0V78" transform="translate(180 0)"/>
       </svg>
-      <input type="range" min="0" max="150" step="1" value="0" id="fit-time" aria-label="Scrub along the scale curves">
+      <input type="range" min="0" max="150" step="1" value="27" id="fit-time" aria-label="Scrub all 151 frames along the scale curves">
     </div>
     <div class="reel-bar">
       <button id="fit-play" data-playing="false" aria-label="Play fit comparison"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
-      <span id="fit-clock">001 / 151</span>
-      <button data-jump="10">Narrow side</button><button data-jump="55">Front face</button>
+      <span id="fit-clock">028 / 151</span>
+      <button data-jump="35">Scale peak</button><button data-jump="55">Front face</button>
     </div>
   </div>
   <div class="fit-selection" hidden>
@@ -300,7 +307,7 @@
     <p id="proposal-readout" aria-live="polite"></p>
     <button id="replay-27" class="detail-link" hidden><svg><use href="#play"/></svg>Watch this example at 01:30</button>
   </div>
-  <p class="note fit-note">Both solvers use the same mesh and the same available matches from up to three views (A, B, C). They choose different match sets in <strong>24 of 151 frames</strong> in this Pi3X replay. The plot shows scale relative to the joint fit (1.00×). The box can still face the wrong way early in the turn.</p>
+  <p class="note fit-note">The shaded interval marks frames 028–085 on the full timeline. Drag anywhere to inspect a frame. Both solvers use the same mesh and candidate matches in this Pi3X replay. They choose different match sets in <strong>24 of 151 frames</strong>. Scale is relative to the joint fit (1.00×).</p>
 </section>
 <section class="wrap block" id="results">
   <div class="eyebrow">Controlled comparisons · Paper</div>

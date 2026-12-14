@@ -232,13 +232,22 @@
     center(pair);
   });
 
-  const fit=el('fit-video'),time=el('fit-time');
-  let data,shown=-1;
+  const fit=el('fit-video'),time=el('fit-time'),range=el('fit-range');
+  // Frame numbers in the graph, film links and candidate viewer always refer to
+  // the original track. The excerpt changes playback speed, never the samples.
+  const ranges={
+    turn:{start:27,count:58,fps:12,file:'turn',poster:'turn'},
+    full:{start:0,count:151,fps:24,file:'comparison',poster:'start'}
+  };
+  let data,shown=-1,part=ranges.turn;
+  range.value='turn';
+  const includesFrame=(segment,i)=>i>=segment.start && i<segment.start+segment.count;
   function showFit(){
-    const i=frameOf(fit,24,151);
+    const i=part.start+frameOf(fit,part.fps,part.count);
     if(shown===i)return;
     shown=i;
     time.value=i;
+    time.setAttribute('aria-valuetext','Frame '+(i+1)+' of 151');
     el('fit-clock').textContent=stamp(i,151);
     el('fit-cursor').setAttribute('transform','translate('+(i/150*1000)+' 0)');
     if(data){
@@ -251,6 +260,24 @@
     }
   }
   const compare=preview(fit,el('fit-play'),'fit comparison',showFit);
+  function setRange(name,i){
+    if(ranges[name]!==part){
+      part=ranges[name];
+      range.value=name;
+      fit.poster='assets/grounding/'+part.poster+'.webp';
+      fit.src='assets/grounding/'+part.file+'.mp4';
+      fit.preload='auto';
+      fit.load();
+    }
+    compare.seek((i-part.start+.1)/part.fps);
+  }
+  range.onchange=()=>{
+    const play=!fit.paused;
+    compare.run(false);
+    setRange(range.value,ranges[range.value].start);
+    inspect();
+    compare.run(play);
+  };
   function inspect(){
     if(!data || shown<0 || !fit.paused)return;
     window.dispatchEvent(new CustomEvent('match-frame',{detail:{
@@ -268,7 +295,8 @@
   });
   function jump(i){
     compare.run(false);
-    compare.seek((i+.1)/24);
+    setRange(includesFrame(part,i)?range.value:'full',i);
+    inspect();
   }
   time.oninput=()=>jump(+time.value);
   all('[data-jump]').forEach(b=>b.onclick=()=>jump(+b.dataset.jump));
@@ -277,7 +305,7 @@
     for(let j=1;j<=n;j++){
       const next=(shown+j)%n;
       const [a,b]=data.choices[next];
-      if(a!==b){jump(next);inspect();break}
+      if(a!==b){jump(next);break}
     }
   };
   fetch('assets/grounding/scales.json?v=6').then(r=>r.json()).then(values=>{
