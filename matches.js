@@ -11,28 +11,27 @@
     open.querySelector('span').textContent=state?'Close matches':'Inspect this frame';
     if(!state){version++;current=null;cards=[];grid.replaceChildren()}
   }
-  function request(frame,fromFilm=false){
+  function request(frame){
     setPanel(true);
     grid.style.setProperty('--n',3);
     window.dispatchEvent(new CustomEvent('inspect-fit',{detail:frame}));
-    if(fromFilm || panel.getBoundingClientRect().top+350>innerHeight) {
-      document.querySelector('.scale-demo .scale-key').scrollIntoView({block:'start',behavior:'instant'});
+    const rect=panel.getBoundingClientRect();
+    if(rect.top<150 || rect.top+Math.max(480,rect.height)>innerHeight-8) {
+      document.querySelector('.fit-selection').scrollIntoView({block:'start',behavior:'instant'});
     }
   }
   open.onclick=()=>panel.hidden ? request() : setPanel(false);
   const firstFrame=+el('fit-time').min;
-  document.querySelectorAll('.match-actions [data-jump]').forEach(b=>b.onclick=()=>request(+b.dataset.jump));
-  const differences=window.cog4dTurn.choices.flatMap(([a,b],i)=>a===b?[]:[firstFrame+i]);
-  el('next-choice').onclick=()=>request(differences.find(f=>f>+el('fit-time').value) ?? differences[0]);
+  el('frame-28').onclick=()=>request(firstFrame);
   el('film-inspect').onclick=()=>{
     el('film').pause();
-    request(firstFrame,true);
+    request(firstFrame);
   };
   const requested=Number(new URLSearchParams(location.search).get('fit'));
   // Keep the old film link pointing to the current example.
   const target=requested===27 ? firstFrame : requested;
   if(location.hash==='#grounding' && Number.isInteger(target) && target>=firstFrame && target<=+el('fit-time').max){
-    window.addEventListener('load',()=>requestAnimationFrame(()=>request(target,true)),{once:true});
+    window.addEventListener('load',()=>requestAnimationFrame(()=>request(target)),{once:true});
   }
   el('fit-video').addEventListener('play',()=>setPanel(false));
   function draw({canvas,obs,render,pairs}){
@@ -110,13 +109,10 @@
       grid.dataset.count=ids.length;
       grid.replaceChildren(group);
       cards.forEach(draw);
-      const picked=a===b?'Both fits choose '+'ABC'[a]+'.':
-        'Frame-wise selects '+'ABC'[a]+'. The joint fit selects '+'ABC'[b]+'.';
-      const delta=(Math.abs(scale-1)*100).toFixed(1);
-      const detail=i+1===28?'C has fewer matches than B (515 vs 853). The joint fit scores how well the 3D pairs agree with the current scale and pose.':
-        a!==b && Math.abs(scale-1)<.01?'The choices differ even though the scales are within 1% of each other.':
-        'The frame-wise scale is '+(delta==='0.0'?'within 0.1% of':delta+'% '+(scale>1?'above':'below'))+' the shared scale.';
-      label.textContent='Frame '+String(i+1).padStart(3,'0')+' · '+picked+' '+detail;
+      const picked=ids.length===1 ? 'Only view '+'ABC'[a]+' has a supported match set.' :
+        a===b?'Both fits choose '+'ABC'[a]+'.':'The frame-wise fit chooses '+'ABC'[a]+'. The joint fit chooses '+'ABC'[b]+'.';
+      label.textContent='Frame '+String(i+1).padStart(3,'0')+' · '+picked+
+        ' The independent scale is '+scale.toFixed(2)+'× the shared scale. Each pair shows the masked input (left) and a candidate render (right), with a sample of the matches.';
     }catch{
       if(ticket!==version)return;
       grid.replaceChildren();current=null;

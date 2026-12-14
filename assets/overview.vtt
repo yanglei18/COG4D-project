@@ -6,11 +6,11 @@ One camera. Two hands, each holding a different object.
 00:00:04.946 --> 00:00:07.940
 Can we recover both shapes as they move?
 
-00:00:10.260 --> 00:00:13.103
-Now watch the bus and the silver car.
+00:00:10.470 --> 00:00:14.710
+The hand hides part of the jar, leaving a gap in the points.
 
-00:00:14.240 --> 00:00:19.637
-We recover one shape for each vehicle and track its path through the intersection.
+00:00:14.945 --> 00:00:17.793
+Complete the shape, and we can look around it.
 
 00:00:20.470 --> 00:00:24.392
 Follow the mug through the three stages of COG4D.
@@ -19,7 +19,7 @@ Follow the mug through the three stages of COG4D.
 We separate it from the scene, complete its shape, then place it back in motion.
 
 00:00:30.470 --> 00:00:33.870
-First, SAM 3 tracks the objects we select.
+First, SAM 3 tracks each object in the video.
 
 00:00:34.105 --> 00:00:39.667
 The masks split the 3D points into the environment and the visible parts of each object.
@@ -73,7 +73,7 @@ The robot places the first plush toy in the basket.
 These refined fits show the ball, the box and the can.
 
 00:02:00.470 --> 00:02:03.952
-To evaluate shape, we align each object in each frame.
+To evaluate shape, we align each object separately.
 
 00:02:04.187 --> 00:02:09.683
 Completion raises the object-aligned F-score from 0.51 to 0.92.
@@ -102,8 +102,8 @@ There are limits.
 00:02:41.868 --> 00:02:47.734
 Hidden surfaces are predictions, and without a supported match we leave the object out of that frame.
 
-00:02:50.280 --> 00:02:53.442
-The silver sedan pulls ahead of the black SUV.
+00:02:50.470 --> 00:02:53.311
+The shuttlecock and the tube move apart.
 
-00:02:54.240 --> 00:02:58.387
-As the view rotates, the mesh shows the far side of the bus.
+00:02:55.030 --> 00:02:58.372
+From a new viewpoint, compare the points and the meshes.
