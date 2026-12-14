@@ -20,6 +20,16 @@
 #demos.spatial[data-layout=result] #clip{transform:translateX(-66.666667%)}
 #demos.spatial[data-layout=both] .pair:fullscreen #reel-viewport{width:min(100vw,calc((100dvh - 52px)*4))}
 #demos .clip-choices button{position:relative}
+#more-clips{margin-top:18px;border-block:1px solid var(--line)}
+#more-clips summary{cursor:pointer;color:#d5e4f4;padding:13px 0;font-size:14px}
+#more-clips summary:hover{color:var(--aqua)}
+#more-clips .clip-choices{margin-bottom:16px}
+@media(min-width:721px){
+ #more-clips .clip-choices{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ #more-clips summary{font-size:12px}
+}
 #demos .clip-choices button[data-spatial]::before{
  content:"";position:absolute;top:5px;right:6px;z-index:1;
  background:#071422c9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath stroke='%23abfff4' stroke-width='2.5' d='M3 3v8M8 3v8M13 3v8'/%3E%3C/svg%3E") center/15px 13px no-repeat;

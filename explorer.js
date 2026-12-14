@@ -51,6 +51,7 @@
   canvas.after(overlay);
   const ink = overlay.getContext('2d');
   const labels = {
+    crossing:['SUV','Sedan'], boulevard:['Bus','SUV'], junction:['Dark car','Silver car'],
     shelf:['Bottle','Tube','Jar'], paddle:['Case','Paddle'], shuttle:['Shuttlecock','Tube'],
     plush:['Basket','Right toy','Left toy'], spin:['Ball','Can','Box'],
     turntable:{0:'Ball',2:'Box'}, box:['Box'], occlusion:{1:'Box'}, rail:['Ball']
@@ -207,6 +208,7 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const identity = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
   const defaults = {
+    crossing:[-.38,.24], boulevard:[-.25,.30], junction:[-.18,.28],
     shelf: [-.1,-.05], paddle: [.18,.08], shuttle: [-.20,-.08], occlusion: [.25,.15],
     plush: [-.08,.06], spin: [.1,.1], turntable: [.122,.133], box: [.42,.24], rail: [.237,-.123]
   };
@@ -424,7 +426,7 @@
   function preset(name) {
     orbit = false;
     // Account for camera tilt relative to the basket rim and the rotating tabletop.
-    const top = {plush:[-.05,.54],spin:[-.20,1.05]}[sequence.value] ?? [0,Math.PI/2];
+    const top = {crossing:[0,1.52],boulevard:[0,1.22],junction:[0,1.22],plush:[-.05,.54],spin:[-.20,1.05]}[sequence.value] ?? [0,Math.PI/2];
     [yaw,pitch] = {front:defaults[sequence.value],side:[Math.PI/2,0],
       overhead:top,back:[Math.PI,0]}[name];
     zoom = 1;
@@ -439,6 +441,9 @@
       ? 'Masked pointmaps use a lower confidence threshold (0.05) for display.'
       : 'Observed points show only visible surfaces with valid depth.';
     const fit = {
+      crossing:'Select the SUV or sedan to follow it from the onboard camera.',
+      boulevard:'Choose Top and turn on Paths to see the bus and SUV move side by side.',
+      junction:'Follow both cars as the silver car leaves the camera’s field of view.',
       paddle:'Mask reprojection and optical flow refine the paddle and case poses.',
       shelf:'Mask reprojection and optical flow refine all three poses.',
       shuttle:'Mask reprojection and optical flow refine the shuttlecock and tube poses.',
@@ -449,7 +454,8 @@
     el('scene-info').textContent = fit ? fit+' '+source : source;
   }
   async function read({name,controller},file) {
-    const response = await fetch('assets/geometry/'+name+'/'+file, {signal:controller.signal});
+    const version=clips.get(name).version;
+    const response = await fetch('assets/geometry/'+name+'/'+file+(version?'?v='+version:''), {signal:controller.signal});
     if (!response.ok) throw Error(file+' ('+response.status+')');
     return file.endsWith('.json') ? response.json() : response.arrayBuffer();
   }
@@ -518,7 +524,8 @@
       scene = prepare(meta,bytes);
       scene.fps = Number(clip.fps);
       scene.name = pending.name;
-      scene.splat = {shelf:.028, paddle:.024, shuttle:.025, plush:.023, spin:.023, turntable:.021, box:.015, occlusion:.025, rail:.031}[scene.name];
+      scene.splat = {crossing:.019, boulevard:.015, junction:.015,
+        shelf:.028, paddle:.024, shuttle:.025, plush:.023, spin:.023, turntable:.021, box:.015, occlusion:.025, rail:.031}[scene.name];
       populateInstances();
       upload();
       time.disabled = false;

@@ -95,6 +95,7 @@
 
   const clip=el('clip'),bar=el('reel-time'),repeat=el('repeat'),speed=el('speed');
   const choices=all('[data-clip]'), pair=document.querySelector('.pair');
+  const extras=el('more-clips');
   let current=choices[0], fps=+current.dataset.fps,count=+current.dataset.count;
   function showFrame(){
     const i=frameOf(clip,fps,count);
@@ -155,6 +156,8 @@
     if(!b)return;
     const changed=current!==b;
     current=b;
+    if(extras.contains(b))extras.open=true;
+    repeat.options[0].textContent=extras.contains(b)?'Play extras':'Play demos';
     fps=+b.dataset.fps;
     count=+b.dataset.count;
     bar.max=count-1;
@@ -190,7 +193,7 @@
     select(linked,reduced.matches?Math.floor(+linked.dataset.count/2):undefined);
   }
   clip.onended=()=>{
-    if(repeat.value==='all')select(choices[(choices.indexOf(current)+1)%choices.length]);
+    if(repeat.value==='all')select(current.nextElementSibling||current.parentElement.firstElementChild);
   };
   speed.onchange=()=>{clip.defaultPlaybackRate=clip.playbackRate=+speed.value};
   repeat.onchange=()=>{clip.loop=repeat.value==='one'};
