@@ -22,11 +22,11 @@
   <link rel="preload" href="assets/vendor/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="main.css?v=6">
   <link rel="stylesheet" href="explorer-v6.css?v=6">
-  <link rel="stylesheet" href="presentation.css?v=6.2">
+  <link rel="stylesheet" href="presentation.css?v=7">
   <script defer src="page.js?v=6.2"></script>
   <script defer src="assets/grounding/turn-data.js?v=6.2"></script>
-  <script defer src="demos.js?v=6.2"></script>
-  <script defer src="explorer.js?v=6"></script>
+  <script defer src="demos.js?v=7"></script>
+  <script defer src="explorer.js?v=7"></script>
   <script defer src="matches.js?v=6.2"></script>
 </head>
 <body>
@@ -75,7 +75,10 @@
     <div class="art">
       <div class="showcase">
         <div class="scene-film">
-          <video id="teaser" muted loop playsinline preload="none" poster="assets/hero/scene.webp?v=6" src="assets/hero/scene.mp4?v=6" aria-label="A shuttlecock leaves its tube, from video to a new 3D viewpoint. Poses refined with masks and optical flow."></video>
+          <video id="teaser" muted loop playsinline preload="none" poster="assets/hero/scene.webp?v=7" src="assets/hero/scene.mp4?v=7" aria-label="A silver sedan pulls ahead of a black SUV, followed by a shuttlecock leaving its tube. Both scenes progress from video to a frozen 3D view."></video>
+          <div class="scene-switch" role="group" aria-label="Preview scene">
+            <button data-preview="0" aria-pressed="true">Traffic</button><button data-preview="13" aria-pressed="false">Badminton</button>
+          </div>
           <span id="teaser-title">Input video</span>
           <button id="teaser-open" hidden>Open in 4D <svg><use href="#arrow"/></svg></button>
           <button id="teaser-play" data-playing="false" aria-label="Play preview"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
@@ -97,7 +100,7 @@
         </div>
         <button class="round" id="rotate-toggle" data-playing="true" aria-label="Pause rotation"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
       </div>
-      <div class="art-switch"><span id="art-detail">Two objects · Refined poses</span><button id="art-mode">Rotate a 3D object <svg><use href="#orbit"/></svg></button></div>
+      <div class="art-switch"><span id="art-detail">V2X-Real · Two vehicles</span><button id="art-mode">Rotate a 3D object <svg><use href="#orbit"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -108,9 +111,15 @@
 <section class="wrap block" id="demos" aria-labelledby="reel-heading">
   <div class="reel-title">
     <h2 id="reel-heading">Objects in motion</h2>
-    <button id="featured" class="detail-link" title="Show the shuttlecock and tube in three views"><svg><use href="#orbit"/></svg>Badminton · 3 views</button>
+    <button id="featured" class="detail-link" title="Compare the bus and SUV in three views"><svg><use href="#orbit"/></svg>Traffic · 3 views</button>
+    <button id="traffic-paths" class="detail-link" hidden><svg><use href="#orbit"/></svg>Top view &amp; paths</button>
     <button id="inspect-frame" class="detail-link" hidden>View in 4D <svg><use href="#right"/></svg></button>
     <a id="explore-list" class="detail-link" href="#explorer">4D gallery <svg><use href="#right"/></svg></a>
+  </div>
+  <div class="demo-groups" role="group" aria-label="Demo collection">
+    <button aria-controls="clips-everyday" aria-pressed="true">Everyday</button>
+    <button aria-controls="clips-traffic" aria-pressed="false">Traffic</button>
+    <button aria-controls="clips-lab" aria-pressed="false">Robot &amp; tabletop</button>
   </div>
   <div class="duo" id="reel-labels"><span>Input video</span><span id="observed-label" hidden>Observed points</span><span id="reel-result">COG4D reconstruction</span></div>
   <div class="pair">
@@ -137,32 +146,42 @@
     </div>
   </div>
   <p class="view-note" hidden id="view-note">The moving camera shows the same instant in both 3D views. The background comes from the first frame.</p>
-  <div class="clip-choices" role="group" aria-label="Choose a demo">
+  <div class="clip-choices" id="clips-everyday" role="group" aria-label="Everyday scenes">
     <button data-clip="checkout" data-fps="30" data-count="228" data-scene="" data-fit="Author video" aria-pressed="true" data-note="Watch the carton tilt in the left hand while the right hand lifts the can."><img src="assets/clips/checkout-thumb.webp" width="448" height="168" alt=""><span>Checkout</span><small>Multiple objects</small></button>
     <button data-clip="paddle" data-spatial data-fps="10" data-count="37" data-scene="paddle" data-fit="Mask + flow" aria-pressed="false" data-note="The left hand closes around the handle. On the right, the reconstructed paddle stays visible beside its case."><img src="assets/clips/paddle-thumb.webp" width="448" height="168" alt=""><span>Paddle &amp; case</span><small>Two objects · Refined</small></button>
-    <button data-clip="plush" data-fps="7" data-count="36" data-scene="plush" data-fit="Refined poses" aria-pressed="false" data-note="Two nearly identical toys start side by side. The robot puts the right one in the basket while the left one stays on the bench."><img src="assets/clips/plush-thumb.webp" width="448" height="168" alt=""><span>Toy pickup</span><small>Three objects · Refined</small></button>
     <button data-clip="shelf" data-spatial data-fps="8" data-count="32" data-scene="shelf" data-fit="Mask + flow" aria-pressed="false" data-note="Follow the jar up one shelf. The tube and bottle stay in place as the camera moves."><img src="assets/clips/shelf-thumb.webp" width="448" height="168" alt=""><span>Bathroom cabinet</span><small>Three objects · Refined</small></button>
     <button data-clip="shuttle" data-spatial data-fps="10" data-count="30" data-scene="shuttle" data-fit="Mask + flow" aria-pressed="false" data-note="The shuttlecock clears the rim of the tube. Watch the two shapes separate as the hands move apart."><img src="assets/clips/shuttle-thumb.webp" width="448" height="168" alt=""><span>Badminton</span><small>Two objects · Refined</small></button>
+    <button data-clip="rail" data-fps="12" data-count="39" data-scene="rail" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="Follow the blue and yellow panels as the ball rolls along the rails, seen from a second angle."><img src="assets/clips/rail-thumb.webp" width="448" height="168" alt=""><span>Rolling ball</span><small>One object</small></button>
+  </div>
+  <div class="clip-choices" id="clips-traffic" role="group" aria-label="Outdoor traffic" hidden>
+    <button data-clip="boulevard" data-spatial data-fps="5" data-count="15" data-scene="boulevard" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="In the roadside video, the SUV partly hides the bus. The top view separates their paths."><img src="assets/clips/boulevard-thumb.webp" width="448" height="168" alt=""><span>Bus &amp; SUV</span><small>Roadside · 2 vehicles</small></button>
+    <button data-clip="crossing" data-spatial data-fps="5" data-count="18" data-scene="crossing" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="Watch the silver sedan pull ahead of the black SUV from a third vehicle’s camera."><img src="assets/clips/crossing-thumb.webp" width="448" height="168" alt=""><span>At the lights</span><small>Onboard · 2 vehicles</small></button>
+    <button data-clip="junction" data-spatial data-fps="4" data-count="13" data-scene="junction" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="The silver sedan reaches the edge of the image first. Rotate the scene to see the rest of the car."><img src="assets/clips/junction-thumb.webp" width="448" height="168" alt=""><span>Crossing the junction</span><small>Roadside · 2 vehicles</small></button>
+    <button data-clip="crimson" data-spatial data-fps="6" data-count="25" data-scene="crimson" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="The red car gets smaller in the image as it moves away. Its reconstructed size stays fixed."><img src="assets/clips/crimson-thumb.webp" width="448" height="168" alt=""><span>Red crossover</span><small>Roadside · 1 vehicle</small></button>
+    <button data-clip="transit" data-spatial data-fps="5" data-count="20" data-scene="transit" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="Look at the far side of the bus in the novel view. The camera observes only the near side."><img src="assets/clips/transit-thumb.webp" width="448" height="168" alt=""><span>City bus</span><small>Roadside · 1 vehicle</small></button>
+  </div>
+  <div class="clip-choices" id="clips-lab" role="group" aria-label="Robot and tabletop scenes" hidden>
     <button data-clip="spin" data-spatial data-fps="9" data-count="47" data-scene="spin" data-fit="Refined poses" aria-pressed="false" data-note="Follow the can on top of the red box as the ball moves from behind the can to the front. Try the side view in 4D."><img src="assets/clips/spin-thumb.webp" width="448" height="168" alt=""><span>Turntable</span><small>Three objects · Refined</small></button>
+    <button data-clip="plush" data-fps="7" data-count="36" data-scene="plush" data-fit="Refined poses" aria-pressed="false" data-note="Two nearly identical toys start side by side. The robot puts the right one in the basket while the left one stays on the bench."><img src="assets/clips/plush-thumb.webp" width="448" height="168" alt=""><span>Toy pickup</span><small>Three objects · Refined</small></button>
     <button data-clip="turntable" data-fps="12" data-count="69" data-scene="turntable" data-fit="Mask-guided ball" aria-pressed="false" data-note="The ball passes in front of the red box. This mask-guided fit follows those two objects and omits the can."><img src="assets/clips/turntable-thumb.webp" width="448" height="168" alt=""><span>Ball &amp; box</span><small>Two objects · Refined</small></button>
     <button data-clip="gripper" data-spatial data-fps="12" data-count="62" data-scene="box" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="As the gripper turns the box, a second viewpoint reveals the narrow side panel."><img src="assets/clips/gripper-thumb.webp" width="448" height="168" alt=""><span>Robot grasp</span><small>One object</small></button>
     <button data-clip="occlusion" data-spatial data-fps="12" data-count="65" data-scene="occlusion" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="The bottle hides part of the box lid. The view on the right shows the predicted top surface."><img src="assets/clips/occlusion-thumb.webp" width="448" height="168" alt=""><span>Occlusion</span><small>One object</small></button>
-    <button data-clip="rail" data-fps="12" data-count="39" data-scene="rail" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="Follow the blue and yellow panels as the ball rolls along the rails, seen from a second angle."><img src="assets/clips/rail-thumb.webp" width="448" height="168" alt=""><span>Rolling ball</span><small>One object</small></button>
   </div>
-  <div class="caption reel-footer"><span>Choose a clip to loop it. Step through frames with the arrows.</span><a href="assets/clips/demos.mp4?v=6" download="COG4D-demos.mp4"><svg><use href="#down"/></svg>Download demos</a></div>
+  <div class="caption reel-footer"><span>Choose a clip to loop it. Step through frames with the arrows.</span><a href="assets/clips/demos.mp4?v=7" download="COG4D-demos.mp4"><svg><use href="#down"/></svg>Download demos</a></div>
   <details class="sources"><summary>How these demos were made</summary>
     <p>Checkout is an author-provided video. The other clips use Pi3X for scene geometry. For the cabinet, paddle and badminton clips, we fit the completed meshes to object masks with optical flow and silhouette reprojection. Toy pickup also uses depth to refine placement. Turntable uses a closer crop and three tracks. We refine ball and can orientation using the masks and optical flow. Ball &amp; box shows an earlier two-track run with a mask-guided ball fit. The paper’s benchmark uses π³.</p>
+    <p>The traffic demos use one RGB camera per V2X-Real sequence. We select vehicles with point prompts in the first frame. Each excerpt shows the fitted poses at 4–6 fps, with the same frames in every panel. The virtual camera reveals predicted surfaces on the far side of each vehicle.</p>
     <p>All panels show the same instant. For clarity, we slow down the cabinet, badminton and tabletop clips. Toy pickup shows every tenth source frame at 7 fps. The speed control is relative to this presentation.</p>
   </details>
 </section>
 <section class="wrap block" id="overview">
-  <div class="eyebrow">Overview</div>
+  <div class="overview-top"><div class="eyebrow">Overview</div><a class="detail-link" href="assets/overview.mp4?v=7" download="COG4D.mp4"><svg><use href="#down"/></svg>Download MP4</a></div>
   <div class="heading"><h2>One video.<br>One shape per track.</h2><p>A camera sees only part of a moving object. COG4D estimates its complete shape once, then finds where that same object belongs in each supported frame. Its size stays fixed as its pose changes.</p></div>
   <div class="film">
     <video id="film" controls playsinline preload="none" poster="assets/poster.webp?v=6" aria-label="Beyond Observed Surfaces, three-minute research video">
-      <source src="assets/overview.mp4?v=6.2" type="video/mp4">
-      <track kind="captions" src="assets/overview.vtt?v=6.2" label="English" srclang="en">
-      <track kind="subtitles" src="assets/overview.zh.vtt?v=6.2" label="简体中文" srclang="zh-Hans">
+      <source src="assets/overview.mp4?v=7" type="video/mp4">
+      <track kind="captions" src="assets/overview.vtt?v=7" label="English" srclang="en">
+      <track kind="subtitles" src="assets/overview.zh.vtt?v=7" label="简体中文" srclang="zh-Hans">
     </video>
     <button id="film-play" aria-label="Play introduction"><svg><use href="#play"/></svg></button>
   </div>
@@ -179,6 +198,7 @@
   <button id="film-inspect" class="detail-link" hidden>Inspect the matches in frame 028 <svg><use href="#right"/></svg></button>
   <div class="chapters">
     <button data-start="0">00:00 <b>Checkout</b></button>
+    <button data-start="10">00:10 <b>Vehicle paths</b></button>
     <button data-start="20">00:20 <b>Framework</b></button>
     <button data-start="40">00:40 <b>Completion</b></button>
     <button data-start="60">01:00 <b>Grounding</b></button>
@@ -189,14 +209,14 @@
     <button data-start="140">02:20 <b>Scale</b></button>
     <button data-start="150">02:30 <b>Everyday scenes</b></button>
     <button data-start="160">02:40 <b>Limits</b></button>
-    <a href="assets/overview.mp4?v=6.2" download="COG4D.mp4"><svg><use href="#down"/></svg> MP4</a>
+    <button data-start="170">02:50 <b>Street views</b></button>
   </div>
 </section>
 <section class="wrap block" id="explorer">
   <div class="heading"><h2>4D Explorer</h2><p>Choose an object and turn on Paths to follow its motion. Drag the Compare slider to see which surfaces the camera saw and which ones COG4D filled in.</p></div>
   <div class="viewer" id="viewer">
     <div class="strip">
-      <label>Scene<select id="sequence" aria-label="Scene"><option value="shelf">Cabinet</option><option value="paddle">Paddle &amp; case</option><option value="shuttle">Badminton</option><option value="plush">Toy pickup</option><option value="spin">Turntable</option><option value="turntable">Ball &amp; box</option><option value="box">Robot grasp</option><option value="occlusion">Occlusion</option><option value="rail">Rolling ball</option></select></label>
+      <label>Scene<select id="sequence" aria-label="Scene"><optgroup label="Indoor scenes"><option value="shelf">Cabinet</option><option value="paddle">Paddle &amp; case</option><option value="shuttle">Badminton</option><option value="plush">Toy pickup</option><option value="spin">Turntable</option><option value="turntable">Ball &amp; box</option><option value="box">Robot grasp</option><option value="occlusion">Occlusion</option><option value="rail">Rolling ball</option></optgroup><optgroup label="Traffic · V2X-Real"><option value="boulevard">Bus &amp; SUV</option><option value="crossing">At the lights</option><option value="junction">Crossing the junction</option><option value="crimson">Red crossover</option><option value="transit">City bus</option></optgroup></select></label>
       <label>Geometry<select id="layer" aria-label="Geometry"><option value="mesh">Mesh</option><option value="complete">Surface points</option><option value="observed">Observed</option></select></label>
       <button id="environment" aria-pressed="true" title="Toggle first-frame environment">Scene</button>
       <button id="home-view" title="Reset view" aria-label="Reset view"><svg><use href="#reload"/></svg><span>Reset view</span></button>

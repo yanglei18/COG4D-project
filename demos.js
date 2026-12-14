@@ -57,36 +57,48 @@
 
   const teaser=el('teaser'), stages=all('[data-seek]');
   const names=['Input video','Visible points','Completed objects','Novel view · Frozen time'];
+  const showcase=document.querySelector('.showcase'),previews=all('[data-preview]');
+  // Two consecutive 13 s cuts share the same stage timings.
+  const scenes=['crossing','shuttle'];
+  const previewIndex=()=>teaser.currentTime>=13?1:0;
+  const previewDetail=()=>previewIndex()?'Two objects · Refined poses':'V2X-Real · Two vehicles';
   let stage=-1;
   function showStage(){
-    const index=stages.findLastIndex(b=>teaser.currentTime>=+b.dataset.seek);
-    if(index===stage)return;
-    stage=index;
+    const shot=previewIndex(), t=teaser.currentTime-Number(previews[shot].dataset.preview);
+    const index=stages.findLastIndex(b=>t>=+b.dataset.seek);
+    if(index+shot*stages.length===stage)return;
+    stage=index+shot*stages.length;
+    if(!showcase.hidden)el('art-detail').textContent=previewDetail();
     el('teaser-title').textContent=names[index];
     stages.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    previews.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===shot)));
   }
   const intro=preview(teaser,el('teaser-play'),'preview',showStage);
-  if(reduced.matches)intro.seek(141/24);
-  fetch('assets/hero/timing.json').then(r=>r.json()).then(frames=>{
+  if(reduced.matches)intro.seek(263/24);
+  fetch('assets/hero/timing.json?v=7').then(r=>r.json()).then(frames=>{
+    if(frames.length!==624)return;
     el('teaser-open').hidden=false;
     el('teaser-open').onclick=()=>{
       intro.run(false);
       reel.run(false);
       const frame=frames[frameOf(teaser,24,frames.length)];
-      window.dispatchEvent(new CustomEvent('open-scene',{detail:{scene:'shuttle',frame}}));
+      window.dispatchEvent(new CustomEvent('open-scene',{detail:{scene:scenes[previewIndex()],frame}}));
     };
   }).catch(()=>{el('teaser-open').hidden=true});
-  stages.forEach(b=>b.onclick=()=>{
-    intro.seek(+b.dataset.seek);
-    intro.run(false);
+  previews.forEach(b=>b.onclick=()=>{
+    intro.seek(+b.dataset.preview);
+    intro.run(true);
   });
-  const showcase=document.querySelector('.showcase');
+  stages.forEach(b=>b.onclick=()=>{
+    intro.run(false);
+    intro.seek(+previews[previewIndex()].dataset.preview + Number(b.dataset.seek));
+  });
   el('art-mode').onclick=()=>{
     const rotate=!showcase.hidden;
     showcase.hidden=rotate;
     el('orb').hidden=document.querySelector('.tools').hidden=!rotate;
     el('art-mode').firstChild.textContent=rotate?'Show scene ':'Rotate a 3D object ';
-    el('art-detail').textContent=rotate?'Reconstructed ball':'Two objects · Refined poses';
+    el('art-detail').textContent=rotate?'Reconstructed ball':previewDetail();
     if(rotate){
       teaser.pause();
       import('./hero.js').catch(()=>el('art-detail').textContent='Reconstructed ball · Still view');
@@ -109,6 +121,8 @@
     reel.seek((Math.min(count-1,Math.max(0,i))+.1)/fps);
   }
   const spatial=el('spatial'), panel=el('panel');
+  const groups=all('.demo-groups button');
+  const collection=button=>el(button.getAttribute('aria-controls'));
   let preferSpatial=false, wide=false;
   function swapClip(){
     const path=wide ? 'assets/spatial/'+current.dataset.scene : 'assets/clips/'+current.dataset.clip;
@@ -145,7 +159,7 @@
     repeat.value='one';
     clip.loop=true;
     panel.value='both';
-    select(choices.find(b=>b.dataset.scene==='shuttle'));
+    select(choices.find(b=>b.dataset.scene==='boulevard'));
     center(pair);
   };
   clip.addEventListener('error',()=>{
@@ -155,6 +169,11 @@
     if(!b)return;
     const changed=current!==b;
     current=b;
+    groups.forEach(group=>{
+      const row=collection(group);
+      row.hidden=!row.contains(b);
+      group.setAttribute('aria-pressed',String(!row.hidden));
+    });
     fps=+b.dataset.fps;
     count=+b.dataset.count;
     bar.max=count-1;
@@ -163,6 +182,7 @@
     el('reel-source').textContent=b.dataset.fit;
     el('reel-note').textContent=b.dataset.note;
     el('inspect-frame').hidden=!b.dataset.scene;
+    el('traffic-paths').hidden=b.parentElement.id!=='clips-traffic';
     el('explore-list').hidden=!!b.dataset.scene;
     wide=preferSpatial && b.hasAttribute('data-spatial');
     renderLayout();
@@ -174,6 +194,15 @@
     }
     showFrame();
   }
+  groups.forEach(group=>group.onclick=()=>{
+    const row=collection(group);
+    if(!row.hidden)return;
+    panel.value='both';
+    preferSpatial=row.id==='clips-traffic';
+    repeat.value='one';
+    clip.loop=true;
+    select(row.querySelector('[data-clip]'));
+  });
   choices.forEach(b=>b.onclick=()=>{
     repeat.value='one';
     clip.loop=true;
@@ -219,12 +248,14 @@
   document.addEventListener('fullscreenchange',()=>{
     expand.setAttribute('aria-label',document.fullscreenElement===pair?'Exit fullscreen':'Fullscreen comparison');
   });
-  el('inspect-frame').onclick=()=>{
+  function inspectScene(overhead){
     reel.run(false);
     window.dispatchEvent(new CustomEvent('open-scene',{detail:{
-      scene:current.dataset.scene,frame:frameOf(clip,fps,count)
+      scene:current.dataset.scene,frame:frameOf(clip,fps,count),overhead
     }}));
-  };
+  }
+  el('inspect-frame').onclick=()=>inspectScene(false);
+  el('traffic-paths').onclick=()=>inspectScene(true);
   window.addEventListener('open-clip',event=>{
     repeat.value='one';
     clip.loop=true;

@@ -51,6 +51,8 @@
   canvas.after(overlay);
   const ink = overlay.getContext('2d');
   const labels = {
+    crossing:['SUV','Sedan'], boulevard:['Bus','SUV'], junction:['Dark car','Silver car'],
+    crimson:['Red car'], transit:['Bus'],
     shelf:['Bottle','Tube','Jar'], paddle:['Case','Paddle'], shuttle:['Shuttlecock','Tube'],
     plush:['Basket','Right toy','Left toy'], spin:['Ball','Can','Box'],
     turntable:{0:'Ball',2:'Box'}, box:['Box'], occlusion:{1:'Box'}, rail:['Ball']
@@ -207,6 +209,8 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const identity = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
   const defaults = {
+    crossing:[-.38,.24], boulevard:[-.25,.30], junction:[-.18,.28],
+    crimson:[.24,.11], transit:[.32,.22],
     shelf: [-.1,-.05], paddle: [.18,.08], shuttle: [-.20,-.08], occlusion: [.25,.15],
     plush: [-.08,.06], spin: [.1,.1], turntable: [.122,.133], box: [.42,.24], rail: [.237,-.123]
   };
@@ -424,7 +428,7 @@
   function preset(name) {
     orbit = false;
     // Account for camera tilt relative to the basket rim and the rotating tabletop.
-    const top = {plush:[-.05,.54],spin:[-.20,1.05]}[sequence.value] ?? [0,Math.PI/2];
+    const top = {crossing:[0,1.52],boulevard:[0,1.22],junction:[0,1.22],crimson:[0,1.22],transit:[0,1.22],plush:[-.05,.54],spin:[-.20,1.05]}[sequence.value] ?? [0,Math.PI/2];
     [yaw,pitch] = {front:defaults[sequence.value],side:[Math.PI/2,0],
       overhead:top,back:[Math.PI,0]}[name];
     zoom = 1;
@@ -439,6 +443,11 @@
       ? 'Masked pointmaps use a lower confidence threshold (0.05) for display.'
       : 'Observed points show only visible surfaces with valid depth.';
     const fit = {
+      crossing:'Select the SUV or sedan to follow it from the onboard camera.',
+      boulevard:'Choose Top and turn on Paths to separate the bus and SUV.',
+      junction:'Watch the silver car leave the camera’s field of view.',
+      crimson:'The changing image size comes from the car moving away.',
+      transit:'Orbit the bus to inspect the predicted far side.',
       paddle:'Mask reprojection and optical flow refine the paddle and case poses.',
       shelf:'Mask reprojection and optical flow refine all three poses.',
       shuttle:'Mask reprojection and optical flow refine the shuttlecock and tube poses.',
@@ -489,7 +498,7 @@
     const pad = n => String(n).padStart(3,'0');
     el('frame').textContent = pad(index+1)+' / '+pad(count);
   }
-  async function load(frame=0) {
+  async function load(frame=0,viewName='front') {
     request?.controller.abort();
     const pending = request = {name:sequence.value,controller:new AbortController()};
     const clip = clips.get(sequence.value);
@@ -518,11 +527,12 @@
       scene = prepare(meta,bytes);
       scene.fps = Number(clip.fps);
       scene.name = pending.name;
-      scene.splat = {shelf:.028, paddle:.024, shuttle:.025, plush:.023, spin:.023, turntable:.021, box:.015, occlusion:.025, rail:.031}[scene.name];
+      scene.splat = {crossing:.019, boulevard:.015, junction:.015, crimson:.014, transit:.014,
+        shelf:.028, paddle:.024, shuttle:.025, plush:.023, spin:.023, turntable:.021, box:.015, occlusion:.025, rail:.031}[scene.name];
       populateInstances();
       upload();
       time.disabled = false;
-      reset();
+      preset(viewName);
       showLayer();
     } catch (error) {
       if (pending.controller.signal.aborted) return;
@@ -592,19 +602,21 @@
     draw();
   };
   window.addEventListener('open-scene',e=>{
-    const {scene:name,frame} = e.detail;
+    const {scene:name,frame,overhead} = e.detail;
     if (!clips.has(name)) return;
     setCompare(false);
     focusId = null;
     playing = orbit = false;
     layer.value = 'mesh';
     sequence.value = name;
+    if(overhead)tracing=true;
+    const viewpoint=overhead?'overhead':'front';
     const target = Number.isInteger(frame) ? frame : 0;
     if (scene?.name===name) {
       seek(target);
-      reset();
+      preset(viewpoint);
       showLayer();
-    } else load(target);
+    } else load(target,viewpoint);
     // Skip intermediate sections rather than loading other videos on the way.
     el('viewer').scrollIntoView({block:'center',behavior:'instant'});
   });
@@ -689,7 +701,7 @@
   const preload = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     preload.disconnect();
-    if (!scene && !request) load();
+    if (!scene && !request) load(0,linked && params.get('view')==='overhead' ? 'overhead' : 'front');
   }, {rootMargin:'650px'});
   preload.observe(stage);
 })();

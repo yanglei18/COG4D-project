@@ -6,6 +6,18 @@
 }
 #teaser-open svg,.reel-options svg,.match-actions svg{width:16px;height:16px}
 #teaser-open:hover{background:var(--aqua);color:var(--bg)}
+.scene-switch{position:absolute;left:15px;top:15px;display:flex;gap:2px;padding:3px;border-radius:30px;background:#071423d9;border:1px solid #fff3;backdrop-filter:blur(12px)}
+.scene-switch button{padding:6px 11px;font-size:12px;font-weight:650;border-radius:22px;color:#e1ebf6}
+.scene-switch [aria-pressed=true]{color:#061322;background:var(--aqua)}
+.overview-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.overview-top{margin-bottom:22px}
+.overview-top .eyebrow{margin:0}
+.overview-top a{font-size:13px}
+#traffic-paths{font-size:14px}
+.demo-groups{display:flex;gap:24px;margin-top:15px;border-bottom:1px solid var(--line)}
+.demo-groups button{padding:7px 1px 10px;font-size:15px;font-weight:660;color:#a9bbce;border-bottom:2px solid transparent}
+.demo-groups button:hover,.demo-groups [aria-pressed=true]{color:var(--aqua)}
+.demo-groups [aria-pressed=true]{border-color:currentColor}
 .reel-title h2{margin-right:auto}
 #featured{color:#d3e2ef}
 #featured:hover{color:var(--aqua)}
@@ -83,8 +95,15 @@
  #proposal-grid figcaption,#proposal-grid figure div{font-size:12px}
 }
 @media(max-width:720px){
+ .scene-switch{left:10px;top:10px;padding:2px}
+ .scene-switch button{font-size:11px;padding:6px 8px}
+ .demo-groups{margin-top:10px;gap:clamp(12px,4.5vw,25px)}
+ .demo-groups button{font-size:clamp(12px,3.45vw,14px);padding:5px 0 8px}
  #teaser-open{font-size:11px;right:10px;top:10px;padding:7px 11px}
  .reel-title{gap:8px}
+ #traffic-paths{order:4;margin-top:-2px;font-size:12px}
+ .reel-title:has(#traffic-paths:not([hidden])) h2{flex-basis:100%}
+ #traffic-paths:not([hidden])+#inspect-frame{order:5;margin-left:auto}
  #explore-list{display:none}
  #featured,#inspect-frame{font-size:12px}
  #featured svg{width:13px}
@@ -117,6 +136,8 @@
  .view-note{margin-top:0}
 }
 @media(max-width:389px){
+ .scene-switch button{padding:5px 6px;font-size:10px}
+ #teaser-open{padding:6px 9px}
  #spatial svg,.match-actions svg{display:none}
  #spatial,.reel-options select{font-size:11px;white-space:nowrap}
  .match-actions{gap:4px}

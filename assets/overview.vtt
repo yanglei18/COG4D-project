@@ -6,11 +6,11 @@ One camera. Two hands, each holding a different object.
 00:00:04.946 --> 00:00:07.940
 Can we recover both shapes as they move?
 
-00:00:10.470 --> 00:00:14.710
-The hand hides part of the jar, leaving a gap in the points.
+00:00:10.260 --> 00:00:13.103
+Now watch the bus and the silver car.
 
-00:00:14.945 --> 00:00:17.793
-Complete the shape, and we can look around it.
+00:00:14.240 --> 00:00:19.637
+We recover one shape for each vehicle and track its path through the intersection.
 
 00:00:20.470 --> 00:00:24.392
 Follow the mug through the three stages of COG4D.
@@ -102,8 +102,8 @@ There are limits.
 00:02:41.868 --> 00:02:47.734
 Hidden surfaces are predictions, and without a supported match we leave the object out of that frame.
 
-00:02:50.470 --> 00:02:53.311
-The shuttlecock and the tube move apart.
+00:02:50.280 --> 00:02:53.442
+The silver sedan pulls ahead of the black SUV.
 
-00:02:55.030 --> 00:02:58.372
-From a new viewpoint, compare the points and the meshes.
+00:02:54.240 --> 00:02:58.387
+As the view rotates, the mesh shows the far side of the bus.
