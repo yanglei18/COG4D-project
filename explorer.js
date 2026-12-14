@@ -458,7 +458,8 @@
     el('scene-info').textContent = fit ? fit+' '+source : source;
   }
   async function read({name,controller},file) {
-    const response = await fetch('assets/geometry/'+name+'/'+file, {signal:controller.signal});
+    const version=clips.get(name).version;
+    const response = await fetch('assets/geometry/'+name+'/'+file+(version?'?v='+version:''), {signal:controller.signal});
     if (!response.ok) throw Error(file+' ('+response.status+')');
     return file.endsWith('.json') ? response.json() : response.arrayBuffer();
   }

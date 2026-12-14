@@ -25,7 +25,11 @@
 #inspect-frame{background:var(--aqua);color:#06201e;font-weight:730}
 #inspect-frame:hover{background:#adfff6}
 #reel-labels{min-height:23px}
-#demos.spatial #reel-labels span{width:33.33%}
+#demos.spatial #reel-labels>*{width:33.33%}
+#reel-labels button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:32px}
+#reel-labels svg{width:14px;height:14px;opacity:.75}
+#reel-labels [aria-pressed=true]{width:100%!important}
+#reel-labels [aria-pressed=true] svg{transform:rotate(180deg)}
 #reel-labels #observed-label{color:#c5b9ff}
 #demos.spatial #clip{aspect-ratio:4/1}
 #demos.spatial:is([data-layout=input],[data-layout=result]) #clip{width:300%}
@@ -79,7 +83,37 @@
 #proposal-grid .track{color:var(--aqua);display:inline;background:none;margin:0;height:auto}
 #proposal-readout,.fit-note{font-size:14px;color:var(--muted);margin-top:14px;line-height:1.65;max-width:105ch}
 .replay-link{margin-top:22px}
-#results .ours th,#results .ours td{color:var(--aqua)}
+.summary a{color:var(--aqua);font-weight:650;border-bottom:1px solid #6cfbea66}
+.summary a:hover{border-color:var(--aqua)}
+.repository span{line-height:1.25;white-space:nowrap}
+.repository small{display:block;font-size:11px;color:var(--muted);font-weight:550}
+#traffic-study{display:grid;grid-template-columns:1fr 1.65fr;gap:5%;align-items:center;margin:38px 0 22px;padding-top:38px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.study-copy h3{font-size:clamp(23px,2.45vw,36px);letter-spacing:-.04em;margin:0 0 16px;line-height:1.16}
+.study-copy p{color:#c5d2e6;font-size:clamp(14px,1.24vw,17px);line-height:1.65}
+.study-copy .study-detail{font-size:13px;margin-top:12px;color:var(--muted)}
+.study-copy .detail-link{margin-top:18px}
+.study-player{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:#050d16;border-radius:17px;overflow:hidden}
+.study-player video{height:100%}
+#study-play{position:absolute;inset:0;margin:auto;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--aqua);color:#09141e;box-shadow:0 2px 20px #030a22aa}
+#study-play:hover{background:#ddfffa;transform:scale(1.06)}
+#benchmarks caption{font-size:clamp(20px,2vw,28px);letter-spacing:-.035em;font-weight:650}
+#benchmarks caption svg{display:inline-block;vertical-align:middle;margin:0 5px}
+#benchmarks td{color:#c4d1e2;font-family:var(--mono);line-height:1.4}
+#benchmarks td span{color:#96acc6}
+#benchmarks strong,#benchmarks td:last-child{color:var(--aqua);font-weight:700}
+#benchmarks small{display:block;font:500 13px/1.45 Manrope,sans-serif;color:var(--muted);margin:5px 0 0}
+#benchmark-note+.note{margin-top:8px}
+@media(min-width:951px) and (max-width:1140px){
+ .bar,.resource,.bar nav{gap:14px}
+ .bar nav a,.resource{font-size:13px}
+}
+@media(max-width:860px){
+ #traffic-study{grid-template-columns:1fr;gap:18px;margin-top:24px;padding-top:24px}
+ .study-copy h3{margin-bottom:9px}
+ .study-copy .study-detail,.study-copy .detail-link{margin-top:8px}
+ .study-copy .detail-link{min-height:32px}
+ #benchmarks{font-size:15px}
+}
 @media(max-width:1160px){
  #overview .chapters{grid-template-columns:repeat(4,1fr)}
 }
@@ -95,6 +129,23 @@
  #proposal-grid figcaption,#proposal-grid figure div{font-size:12px}
 }
 @media(max-width:720px){
+ .resource .repository small{font-size:10px}
+ #demos .duo{margin:4px 0}
+ #reel-labels button{min-height:40px;gap:4px;line-height:1.3}
+ #reel-labels svg{width:12px;height:12px}
+ #reel-labels [data-panel=result] span{text-wrap:balance}
+ #study-play{width:42px;height:42px}
+ .study-player{border-radius:12px}
+ #benchmarks th,#benchmarks td{padding:12px 0;font-size:clamp(12px,3.3vw,15px)}
+ #benchmarks thead th{font-size:12px}
+ #benchmarks strong{display:block}
+ #benchmarks caption strong{display:inline}
+ #benchmarks span{display:none}
+ #benchmarks small{font-size:11px;line-height:1.35}
+ #benchmarks td{vertical-align:top}
+ #benchmarks tbody th{width:22%;line-height:1.35}
+ #benchmarks td:last-child{padding-top:calc(12px + 1.4em)}
+ #benchmarks td:nth-child(3){width:32%}
  .scene-switch{left:10px;top:10px;padding:2px}
  .scene-switch button{font-size:11px;padding:6px 8px}
  .demo-groups{margin-top:10px;gap:clamp(12px,4.5vw,25px)}
@@ -136,6 +187,13 @@
  .view-note{margin-top:0}
 }
 @media(max-width:389px){
+ .resource{gap:9px}
+ .resource .paper{padding-inline:8px}
+ .resource .repository svg{display:none}
+ .brand{font-size:19px}
+ #benchmarks thead th{font-size:11px}
+ #benchmarks small{font-size:10px}
+ #demos.spatial #reel-labels button{gap:1px}
  .scene-switch button{padding:5px 6px;font-size:10px}
  #teaser-open{padding:6px 9px}
  #spatial svg,.match-actions svg{display:none}

@@ -19,7 +19,7 @@ Follow the mug through the three stages of COG4D.
 We separate it from the scene, complete its shape, then place it back in motion.
 
 00:00:30.470 --> 00:00:33.870
-First, SAM 3 tracks each object in the video.
+First, SAM 3 tracks the objects we select.
 
 00:00:34.105 --> 00:00:39.667
 The masks split the 3D points into the environment and the visible parts of each object.
@@ -73,7 +73,7 @@ The robot places the first plush toy in the basket.
 These refined fits show the ball, the box and the can.
 
 00:02:00.470 --> 00:02:03.952
-To evaluate shape, we align each object separately.
+To evaluate shape, we align each object in each frame.
 
 00:02:04.187 --> 00:02:09.683
 Completion raises the object-aligned F-score from 0.51 to 0.92.

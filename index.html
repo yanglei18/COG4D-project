@@ -20,14 +20,15 @@
   <meta name="citation_author" content="Chen Lv">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/vendor/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="main.css?v=6">
+  <link rel="stylesheet" href="main.css?v=8">
   <link rel="stylesheet" href="explorer-v6.css?v=6">
-  <link rel="stylesheet" href="presentation.css?v=7">
+  <link rel="stylesheet" href="presentation.css?v=8">
+  <link rel="stylesheet" href="grounding.css?v=8">
   <script defer src="page.js?v=6.2"></script>
   <script defer src="assets/grounding/turn-data.js?v=6.2"></script>
-  <script defer src="demos.js?v=7"></script>
-  <script defer src="explorer.js?v=7"></script>
-  <script defer src="matches.js?v=6.2"></script>
+  <script defer src="demos.js?v=8"></script>
+  <script defer src="explorer.js?v=8"></script>
+  <script defer src="matches.js?v=8"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprites">
@@ -53,7 +54,7 @@
     <a href="#demos">Demos</a><a href="#overview">Overview</a><a href="#explorer">4D Explorer</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
   </nav>
   <div class="resource">
-    <a href="https://github.com/yanglei18/COG4D" target="_blank" rel="noopener" title="Project repository · release planned"><svg><use href="#code"/></svg>Code</a>
+    <a class="repository" href="https://github.com/yanglei18/COG4D" target="_blank" rel="noopener" title="Project repository on GitHub"><svg><use href="#code"/></svg><span>Code <small>Coming soon</small></span></a>
     <a href="assets/COG4D.pdf" class="paper" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Paper<svg class="tiny"><use href="#arrow"/></svg></a>
     <button id="open-nav" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
   </div>
@@ -66,9 +67,9 @@
       <div class="conference"><span class="spark"></span>AAAI 2027</div>
       <h1 id="title">Beyond <br>Observed<br><span>Surfaces</span><span class="visually-hidden">: Grounding Complete Object Geometry in 4D Scene Reconstruction</span></h1>
       <p class="subtitle">Grounding Complete Object Geometry<br class="wide"> in 4D Scene Reconstruction</p>
-      <p class="summary">One RGB video. One complete shape per object. A shared scale keeps its size consistent as it moves.</p>
+      <p class="summary">From one RGB video, COG4D completes each object once. It uses <a href="#grounding">the whole track</a> to choose 3D matches when only part of the object is visible.</p>
       <div class="cta">
-        <a class="primary" href="#demos">See demos <svg><use href="#right"/></svg></a>
+        <a class="primary" id="see-demos" href="#demos">See demos <svg><use href="#right"/></svg></a>
         <a class="secondary" href="#overview" id="watch"><svg><use href="#play"/></svg>Watch video <span>3:00</span></a>
       </div>
     </div>
@@ -111,7 +112,7 @@
 <section class="wrap block" id="demos" aria-labelledby="reel-heading">
   <div class="reel-title">
     <h2 id="reel-heading">Objects in motion</h2>
-    <button id="featured" class="detail-link" title="Compare the bus and SUV in three views"><svg><use href="#orbit"/></svg>Traffic · 3 views</button>
+    <button id="featured" class="detail-link" title="Compare the bus and SUV"><svg><use href="#orbit"/></svg>Traffic</button>
     <button id="traffic-paths" class="detail-link" hidden><svg><use href="#orbit"/></svg>Top view &amp; paths</button>
     <button id="inspect-frame" class="detail-link" hidden>View in 4D <svg><use href="#right"/></svg></button>
     <a id="explore-list" class="detail-link" href="#explorer">4D gallery <svg><use href="#right"/></svg></a>
@@ -121,7 +122,11 @@
     <button aria-controls="clips-traffic" aria-pressed="false">Traffic</button>
     <button aria-controls="clips-lab" aria-pressed="false">Robot &amp; tabletop</button>
   </div>
-  <div class="duo" id="reel-labels"><span>Input video</span><span id="observed-label" hidden>Observed points</span><span id="reel-result">COG4D reconstruction</span></div>
+  <div class="duo" id="reel-labels">
+    <button data-panel="input" aria-label="Enlarge input video" aria-pressed="false">Input video <svg><use href="#arrow"/></svg></button>
+    <span id="observed-label" hidden>Observed points</span>
+    <button data-panel="result" aria-label="Enlarge reconstruction" aria-pressed="false"><span id="reel-result">COG4D reconstruction</span> <svg><use href="#arrow"/></svg></button>
+  </div>
   <div class="pair">
     <div id="reel-viewport" tabindex="0" role="group" aria-label="Press Space to play or pause, and the arrow keys to step through frames.">
       <video id="clip" muted playsinline preload="none" poster="assets/clips/checkout.webp" src="assets/clips/checkout.mp4" aria-label="Synchronized input and reconstruction"></video>
@@ -140,7 +145,7 @@
     <div class="clip-title"><strong id="reel-name">Checkout</strong><span id="reel-source">Author video</span></div>
     <p id="reel-note">Watch the carton tilt in the left hand while the right hand lifts the can.</p>
     <div class="reel-options">
-      <button id="spatial" aria-pressed="false" hidden title="Compare observed and completed geometry from a moving virtual camera"><svg><use href="#orbit"/></svg>Novel view</button>
+      <button id="spatial" aria-pressed="false" hidden title="Compare observed and completed geometry from a moving virtual camera"><svg><use href="#orbit"/></svg><span>3 views</span></button>
       <select id="panel" aria-label="Comparison layout"><option value="both">All views</option><option value="input">Input only</option><option value="result">3D only</option></select>
       <select id="repeat" aria-label="Playback mode"><option value="all">Play all</option><option value="one">Loop clip</option></select>
     </div>
@@ -154,7 +159,7 @@
     <button data-clip="rail" data-fps="12" data-count="39" data-scene="rail" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="Follow the blue and yellow panels as the ball rolls along the rails, seen from a second angle."><img src="assets/clips/rail-thumb.webp" width="448" height="168" alt=""><span>Rolling ball</span><small>One object</small></button>
   </div>
   <div class="clip-choices" id="clips-traffic" role="group" aria-label="Outdoor traffic" hidden>
-    <button data-clip="boulevard" data-spatial data-fps="5" data-count="15" data-scene="boulevard" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="In the roadside video, the SUV partly hides the bus. The top view separates their paths."><img src="assets/clips/boulevard-thumb.webp" width="448" height="168" alt=""><span>Bus &amp; SUV</span><small>Roadside · 2 vehicles</small></button>
+    <button data-clip="boulevard" data-spatial data-fps="4" data-count="32" data-scene="boulevard" data-version="8" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="The SUV partly hides the bus as they pull away. Follow both vehicles from above."><img src="assets/clips/boulevard-thumb.webp?v=8" width="448" height="168" alt=""><span>Bus &amp; SUV</span><small>Roadside · 2 vehicles</small></button>
     <button data-clip="crossing" data-spatial data-fps="5" data-count="18" data-scene="crossing" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="Watch the silver sedan pull ahead of the black SUV from a third vehicle’s camera."><img src="assets/clips/crossing-thumb.webp" width="448" height="168" alt=""><span>At the lights</span><small>Onboard · 2 vehicles</small></button>
     <button data-clip="junction" data-spatial data-fps="4" data-count="13" data-scene="junction" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="The silver sedan reaches the edge of the image first. Rotate the scene to see the rest of the car."><img src="assets/clips/junction-thumb.webp" width="448" height="168" alt=""><span>Crossing the junction</span><small>Roadside · 2 vehicles</small></button>
     <button data-clip="crimson" data-spatial data-fps="6" data-count="25" data-scene="crimson" data-version="7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="The red car gets smaller in the image as it moves away. Its reconstructed size stays fixed."><img src="assets/clips/crimson-thumb.webp" width="448" height="168" alt=""><span>Red crossover</span><small>Roadside · 1 vehicle</small></button>
@@ -167,21 +172,34 @@
     <button data-clip="gripper" data-spatial data-fps="12" data-count="62" data-scene="box" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="As the gripper turns the box, a second viewpoint reveals the narrow side panel."><img src="assets/clips/gripper-thumb.webp" width="448" height="168" alt=""><span>Robot grasp</span><small>One object</small></button>
     <button data-clip="occlusion" data-spatial data-fps="12" data-count="65" data-scene="occlusion" data-fit="Pi3X · Joint fit" aria-pressed="false" data-note="The bottle hides part of the box lid. The view on the right shows the predicted top surface."><img src="assets/clips/occlusion-thumb.webp" width="448" height="168" alt=""><span>Occlusion</span><small>One object</small></button>
   </div>
-  <div class="caption reel-footer"><span>Choose a clip to loop it. Step through frames with the arrows.</span><a href="assets/clips/demos.mp4?v=7" download="COG4D-demos.mp4"><svg><use href="#down"/></svg>Download demos</a></div>
+  <div class="caption reel-footer"><span>Choose a clip to loop it. Tap a view title to enlarge it.</span><a href="assets/clips/demos.mp4?v=8" download="COG4D-demos.mp4"><svg><use href="#down"/></svg>Download demos</a></div>
+  <div id="traffic-study" hidden>
+    <div class="study-copy">
+      <div class="eyebrow">V2X-Real · Roadside camera</div>
+      <h3>Two vehicles, two paths</h3>
+      <p>The SUV partly hides the bus in the roadside view. From above, you can follow each vehicle along its own path.</p>
+      <p class="study-detail">32 consecutive frames · 13.5 s with a freeze frame and a slower overhead replay</p>
+      <button class="detail-link" id="study-open" hidden>Explore this frame in 4D <svg><use href="#right"/></svg></button>
+    </div>
+    <div class="study-player">
+      <video id="study" muted playsinline preload="none" src="assets/clips/boulevard-study.mp4" aria-label="The bus and SUV in 32 consecutive frames and an overhead replay with fitted paths"></video>
+      <button id="study-play" aria-label="Play the bus and SUV analysis"><svg><use href="#play"/></svg></button>
+    </div>
+  </div>
   <details class="sources"><summary>How these demos were made</summary>
     <p>Checkout is an author-provided video. The other clips use Pi3X for scene geometry. For the cabinet, paddle and badminton clips, we fit the completed meshes to object masks with optical flow and silhouette reprojection. Toy pickup also uses depth to refine placement. Turntable uses a closer crop and three tracks. We refine ball and can orientation using the masks and optical flow. Ball &amp; box shows an earlier two-track run with a mask-guided ball fit. The paper’s benchmark uses π³.</p>
-    <p>The traffic demos use one RGB camera per V2X-Real sequence. We select vehicles with point prompts in the first frame. Each excerpt shows the fitted poses at 4–6 fps, with the same frames in every panel. The virtual camera reveals predicted surfaces on the far side of each vehicle.</p>
+    <p>The traffic demos use one RGB camera per V2X-Real sequence. We select vehicles with point prompts in the first frame. The player shows fitted poses at 4–6 fps. In Bus &amp; SUV, a moving crop follows both vehicles. The overhead replay shows their estimated center paths, with a dashed line for the remaining frames. The background comes from the first displayed frame.</p>
     <p>All panels show the same instant. For clarity, we slow down the cabinet, badminton and tabletop clips. Toy pickup shows every tenth source frame at 7 fps. The speed control is relative to this presentation.</p>
   </details>
 </section>
 <section class="wrap block" id="overview">
-  <div class="overview-top"><div class="eyebrow">Overview</div><a class="detail-link" href="assets/overview.mp4?v=7" download="COG4D.mp4"><svg><use href="#down"/></svg>Download MP4</a></div>
+  <div class="overview-top"><div class="eyebrow">Overview</div><a class="detail-link" href="assets/overview.mp4?v=8" download="COG4D.mp4"><svg><use href="#down"/></svg>Download MP4</a></div>
   <div class="heading"><h2>One video.<br>One shape per track.</h2><p>A camera sees only part of a moving object. COG4D estimates its complete shape once, then finds where that same object belongs in each supported frame. Its size stays fixed as its pose changes.</p></div>
   <div class="film">
     <video id="film" controls playsinline preload="none" poster="assets/poster.webp?v=6" aria-label="Beyond Observed Surfaces, three-minute research video">
-      <source src="assets/overview.mp4?v=7" type="video/mp4">
-      <track kind="captions" src="assets/overview.vtt?v=7" label="English" srclang="en">
-      <track kind="subtitles" src="assets/overview.zh.vtt?v=7" label="简体中文" srclang="zh-Hans">
+      <source src="assets/overview.mp4?v=8" type="video/mp4">
+      <track kind="captions" src="assets/overview.vtt?v=8" label="English" srclang="en">
+      <track kind="subtitles" src="assets/overview.zh.vtt?v=8" label="简体中文" srclang="zh-Hans">
     </video>
     <button id="film-play" aria-label="Play introduction"><svg><use href="#play"/></svg></button>
   </div>
@@ -257,7 +275,7 @@
     <div class="framework-view"><img loading="lazy" src="assets/paper/framework.png" width="3200" height="1258" alt="Figure 2. COG4D decomposes the video, completes tracked objects, and grounds them in the reconstructed scene."></div>
     <figcaption aria-live="polite">
       <p hidden>Select a stage to enlarge it.</p>
-      <div hidden><h3>Object-aware scene decomposition</h3><p>SAM 3 tracks object masks across the video. π³ gives each pixel a 3D position in the scene. The masks separate the visible parts of each object from the surrounding environment.</p></div>
+      <div hidden><h3>Object-aware scene decomposition</h3><p>SAM 3 tracks the objects you select. π³ gives each pixel a 3D position in the scene. The masks separate the visible parts of each object from the surrounding environment.</p></div>
       <div hidden><h3>Track-level object completion</h3><p>COG4D ranks frames by the number of valid 3D points inside the mask. SAM 3D uses a selected reference frame to generate one complete shape in the object’s own coordinates.</p></div>
       <div hidden><h3>Correspondence-guided object grounding</h3><p>MASt3R matches each observation to candidate views of the shape. COG4D alternates between choosing sets of 3D matches and refining one shared scale and a pose for each supported frame.</p></div>
     </figcaption>
@@ -286,49 +304,51 @@
   </div>
   <div class="match-intro" id="grounding">
     <div class="fit-heading">
-      <h3>Why share one scale?</h3>
+      <h3>How does the whole track change a match?</h3>
       <span>Box turn · Frames 028–085</span>
     </div>
-    <p>The box stays the same size as it turns. Yet from frame 028 to 036, fitting each frame independently changes its estimated scale from 0.93× to 1.11×. COG4D estimates one scale for the entire track.</p>
+    <p>Both solvers start with the same mesh and candidate matches. As the box turns, the frame-wise scale rises from 0.93× to 1.11× in eight frames. COG4D holds the scale fixed across the track and revisits which matches fit the motion.</p>
   </div>
   <div class="scale-demo">
-    <div class="scale-labels"><span>Input video</span><span>Frame-wise</span><span>Track-level</span></div>
+    <div class="scale-labels"><span>Input video</span><span>Frame-wise</span><span>Track-level joint fit</span></div>
     <video id="fit-video" preload="none" muted loop playsinline poster="assets/grounding/turn.webp" src="assets/grounding/turn.mp4" aria-label="The same box fitted per frame and jointly over its track"></video>
-    <div class="scale-key"><span>Relative scale</span><span>Frame-wise <b id="local-fit">—</b></span><span>Shared <b id="shared-fit">—</b></span></div>
+    <div class="scale-key"><span>View · Scale</span><span><span id="local-choice"></span> <b id="local-fit">—</b></span><span><span id="joint-choice"></span> <b id="shared-fit">—</b></span></div>
     <div class="plot">
       <svg viewBox="0 0 1000 78" preserveAspectRatio="none" role="img" aria-label="Frame-wise scale varies around the shared scale of 1.00× during the turn.">
-        <path id="local-line"/><path id="shared-line"/><path id="fit-cursor" d="M0 0V78"/>
+        <path id="fit-differences"/><path id="local-line"/><path id="shared-line"/><path id="fit-cursor" d="M0 0V78"/>
       </svg>
       <input type="range" min="28" max="85" step="1" value="28" id="fit-time" aria-label="Scrub frames 028 to 085 along the scale curves">
     </div>
     <div class="reel-bar">
       <button id="fit-play" data-playing="false" aria-label="Play fit comparison"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
       <span id="fit-clock">Frame 028</span>
-      <button data-jump="36">Scale peak</button><button data-jump="56">Front face</button>
+      <span id="fit-status"></span>
+      <button id="next-choice" class="detail-link">Next difference <svg><use href="#right"/></svg></button>
     </div>
   </div>
-  <div class="fit-selection" hidden>
-    <span>Selected match set</span><span id="local-choice"></span><span id="joint-choice"></span>
-    <button id="next-choice" class="detail-link">Next difference <svg><use href="#right"/></svg></button>
-  </div>
-  <div class="match-actions">
+  <p class="fit-legend">The fits select different views in <strong>7 of 58 frames</strong>. Drag the plot or inspect a key frame.</p>
+  <div class="match-actions" role="group" aria-label="Inspect candidate matches">
+    <button id="frame-28" data-jump="28">028 · B vs C</button>
+    <button data-jump="36">036 · Scale peak</button>
+    <button data-jump="74">074 · C vs A</button>
     <button id="show-pairs" aria-expanded="false" aria-controls="proposal-panel"><svg><use href="#point"/></svg><span>Inspect this frame</span></button>
-    <button id="frame-28" class="detail-link">Frame 028 from the film <svg><use href="#right"/></svg></button>
   </div>
   <div id="proposal-panel" hidden>
     <div class="proposal-top">
-      <h4>Which matches did each solver choose?</h4>
+      <h4>Which view did each fit select?</h4>
       <button id="toggle-rays" aria-pressed="true">Hide matches</button>
     </div>
-    <div id="proposal-grid"></div>
     <p id="proposal-readout" aria-live="polite"></p>
+    <div id="proposal-grid"></div>
+    <p class="fit-caption">Each pair shows the masked input on the left and a rendered view on the right. Lines show eight sample matches per view.</p>
     <button id="replay-28" class="detail-link" hidden><svg><use href="#play"/></svg>Watch this example at 01:30</button>
   </div>
-  <p class="note fit-note">Drag along the curves to inspect the matches. Both solvers use the same mesh and candidate matches in this Pi3X replay. Their selections differ in <strong>7 of the 58 frames shown</strong>. Scales are relative to the joint fit (1.00×).</p>
+  <p class="fit-feedback"><strong>Track-Level Joint Grounding</strong> uses the shared scale and pose trajectory to reassess each frame’s candidate matches. The selected matches then refine the scale and all frame poses together. These steps repeat.</p>
+  <p class="note fit-note">This Pi3X replay shows 58 frames of a 151-frame track. Scales are relative to the full track’s joint estimate (1.00×). The paper uses π³ for scene geometry.</p>
 </section>
 <section class="wrap block" id="results">
   <div class="eyebrow">Controlled comparisons · Paper</div>
-  <div class="heading"><h2>Shape quality and<br>scene placement.</h2><p>Object-aligned evaluation isolates surface quality. Scene-grounded evaluation aligns the scene once, so errors in scale, position and orientation still count.</p></div>
+  <div class="heading"><h2>Shape quality and<br>scene placement.</h2><p>Object-aligned (OA) evaluation aligns each object independently in each frame. Scene-grounded (SG) evaluation aligns the scene once, so errors in scale, position and orientation still count.</p></div>
   <div class="charts">
     <article><small>Multi-Object · OA at 1 cm</small><h3>Object geometry</h3>
       <p>Observed foreground <b>0.5071</b></p><div class="track"><i style="--w:50.71%"></i></div>
@@ -339,18 +359,27 @@
       <p>Track-Level Joint Grounding <b>0.8939</b></p><div class="track highlight"><i style="--w:89.39%"></i></div>
     </article>
   </div>
-  <a class="detail-link replay-link" href="#grounding">Replay the two fits side by side <svg><use href="#arrow"/></svg></a>
+  <a class="detail-link replay-link" href="#grounding">Compare the fits in a Pi3X example <svg><use href="#arrow"/></svg></a>
   <p class="note">F-score ↑ · In the grounding comparison, both solvers use the same completed shapes and candidate correspondences. OA covers all supported reference surfaces. It does not isolate surfaces unseen throughout the video.</p>
-  <table>
-    <caption>Benchmark F-scores</caption>
-    <thead><tr><th scope="col">Dataset</th><th scope="col">OA F-score</th><th scope="col">SG F-score</th></tr></thead>
+  <table id="benchmarks" aria-describedby="benchmark-note">
+    <caption>Best baseline <svg><use href="#right"/></svg> <strong>COG4D</strong></caption>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">OA F-score</th><th scope="col">SG F-score</th><th scope="col">SG gain</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Multi-Object · 4DPM</th><td>0.7948 <small>1 cm</small></td><td>0.7298 <small>3 cm</small></td></tr>
-      <tr class="ours"><th scope="row">Multi-Object · Ours</th><td>0.9174 <small>1 cm</small></td><td>0.8939 <small>3 cm</small></td></tr>
-      <tr><th scope="row">RH20T · Ours</th><td>0.9095 <small>1 cm</small></td><td>0.8954 <small>3 cm</small></td></tr>
-      <tr><th scope="row">V2X-Real · Ours</th><td>0.8827 <small>20 cm</small></td><td>0.7939 <small>40 cm</small></td></tr>
+      <tr><th scope="row">Multi-Object</th>
+        <td>0.7948 <span>→</span> <strong>0.9174</strong><small>4DPM · 1 cm</small></td>
+        <td>0.7298 <span>→</span> <strong>0.8939</strong><small>4DPM · 3 cm</small></td>
+        <td>+22.5%</td></tr>
+      <tr><th scope="row">RH20T</th>
+        <td>0.8379 <span>→</span> <strong>0.9095</strong><small>4DPM · 1 cm</small></td>
+        <td>0.7613 <span>→</span> <strong>0.8954</strong><small>π³ foreground · 3&nbsp;cm</small></td>
+        <td>+17.6%</td></tr>
+      <tr><th scope="row">V2X-Real</th>
+        <td>0.8074 <span>→</span> <strong>0.8827</strong><small>4DPM · 20 cm</small></td>
+        <td>0.6564 <span>→</span> <strong>0.7939</strong><small>4DPM · 40 cm</small></td>
+        <td>+20.9%</td></tr>
     </tbody>
   </table>
+  <p class="note" id="benchmark-note">We compare with the strongest baseline at each threshold. SG gain is relative to that baseline. The paper uses π³ for scene geometry. The interactive demos use Pi3X.</p>
   <p class="note">All methods receive the same RGB stream. Only the evaluator uses additional cameras and sensors to build the reference geometry. Missing predictions and failed alignments score zero.</p>
   <div class="comparison" id="comparison">
     <h3>Look closer across time</h3>
