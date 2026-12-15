@@ -187,7 +187,11 @@
     wide=preferSpatial && b.hasAttribute('data-spatial');
     renderLayout();
     if(changed)swapClip();
-    if(frame!==undefined)seek(frame);
+    if(frame!==undefined){
+      // Seeking again at the last displayed frame can rewind a looping video.
+      if(!changed && clip.readyState>=2 && frameOf(clip,fps,count)===frame)reel.run(false);
+      else seek(frame);
+    }
     else {
       if(!changed)reel.seek(0);
       reel.run(true);
