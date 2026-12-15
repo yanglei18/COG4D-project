@@ -26,7 +26,7 @@
   <script defer src="page.js?v=6.2"></script>
   <script defer src="assets/grounding/turn-data.js?v=6.2"></script>
   <script defer src="demos.js?v=6.7"></script>
-  <script defer src="explorer.js?v=6.6"></script>
+  <script defer src="explorer.js?v=6.8"></script>
   <script defer src="matches.js?v=6.2"></script>
 </head>
 <body>
@@ -121,7 +121,7 @@
   <div class="duo" id="reel-labels"><span>Input video</span><span id="observed-label" hidden>Observed points</span><span id="reel-result">Meshes + scene points</span></div>
   <div class="pair">
     <div id="reel-viewport" tabindex="0" role="group" aria-label="Press Space to play or pause, and the arrow keys to step through frames.">
-      <video id="clip" muted playsinline preload="none" poster="assets/clips/push.webp?v=6.5" src="assets/clips/push.mp4?v=6.5" aria-label="Synchronized input and reconstruction"></video>
+      <video id="clip" muted playsinline preload="none" poster="assets/clips/push.webp?v=6.8" src="assets/clips/push.mp4?v=6.8" aria-label="Synchronized input and reconstruction"></video>
     </div>
     <div class="reel-bar">
       <button id="clip-toggle" data-playing="false" aria-label="Play comparison"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
@@ -135,7 +135,7 @@
   </div>
   <div class="reel-info">
     <div class="clip-title"><strong id="reel-name">Tabletop push</strong><span id="reel-source">Multi-Object · 4 objects</span></div>
-    <p id="reel-note">The gripper pushes the box across the book. The ball rolls away while the mug stays in place.</p>
+    <p id="reel-note">The gripper pushes the box across the book. Watch the ball roll away and the book slide near the end.</p>
     <div class="reel-options">
       <button id="spatial" aria-pressed="false" hidden title="Compare observed and completed geometry from a moving virtual camera"><svg><use href="#orbit"/></svg>Novel view</button>
       <select id="panel" aria-label="Comparison layout"><option value="both">All views</option><option value="input">Input only</option><option value="result">3D only</option></select>
@@ -144,23 +144,23 @@
   </div>
   <p class="view-note" hidden id="view-note">Both 3D views show the same moment from the same moving camera. The scene points stay fixed as the objects move.</p>
   <div class="clip-choices" id="multi-clips" role="group" aria-label="Multi-object demos">
-    <button data-clip="push" data-group="robotics" data-fps="10" data-count="51" data-scene="push" data-version="6.5" data-fit="Multi-Object · 4 objects" aria-pressed="true" data-note="The gripper pushes the box across the book. The ball rolls away while the mug stays in place."><img src="assets/clips/push-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Tabletop push</span><small>Box, ball, book &amp; mug</small></button>
+    <button data-clip="push" data-group="robotics" data-fps="10" data-count="51" data-scene="push" data-version="6.8" data-fit="Multi-Object · 4 objects" aria-pressed="true" data-note="The gripper pushes the box across the book. Watch the ball roll away and the book slide near the end."><img src="assets/clips/push-thumb.webp?v=6.8" width="448" height="168" alt=""><span>Tabletop push</span><small>Box, ball, book &amp; mug</small></button>
     <button data-clip="bricks" data-group="robotics" data-spatial data-fps="4" data-count="16" data-scene="bricks" data-version="6.5" data-fit="RH20T · 6 objects" aria-pressed="false" data-note="Watch the gripper turn the white brick above the board. Four other bricks surround the board."><img src="assets/clips/bricks-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Brick placement</span><small>Board &amp; five bricks</small></button>
     <button data-clip="shelf" data-group="everyday" data-spatial data-fps="8" data-count="32" data-scene="shelf" data-version="6.7" data-fit="EgoLoc · 6 objects" aria-pressed="false" data-note="Follow the jar up one shelf. The five other items stay put as the camera moves."><img src="assets/clips/shelf-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Cabinet</span><small>Six toiletries</small></button>
     <button data-clip="boulevard" data-group="traffic" data-spatial data-fps="4" data-count="32" data-scene="boulevard" data-version="6.5" data-fit="V2X-Real · 5 vehicles" aria-pressed="false" data-note="The SUV briefly blocks the bus. Choose Top in 4D to see the cars spread out across the lanes."><img src="assets/clips/boulevard-thumb.webp?v=6.5" width="448" height="168" alt=""><span>City traffic</span><small>Bus &amp; four cars</small></button>
     <button data-clip="sort" data-group="robotics" data-spatial data-fps="5" data-count="19" data-scene="sort" data-version="6.7" data-fit="RH20T · 5 objects" aria-pressed="false" data-note="The gripper lifts the button from the dark tray and moves it over the pink bin. Both balls stay in the tray."><img src="assets/clips/sort-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Bin sorting</span><small>Two bins, two balls &amp; button</small></button>
     <button data-clip="unbox" data-group="robotics" data-fps="5" data-count="20" data-scene="unbox" data-version="6.5" data-fit="RH20T · Refined poses" aria-pressed="false" data-note="Follow the wooden cube as it clears the box and lands on the mat. The lid and base have separate tracks."><img src="assets/clips/unbox-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Unpacking</span><small>Cube, box &amp; lid</small></button>
-    <button data-clip="plush" data-group="robotics" data-fps="7" data-count="36" data-scene="plush" data-version="6.5" data-fit="Refined poses" aria-pressed="false" data-note="Two nearly identical toys start side by side. The robot puts the right one in the basket while the left one stays on the bench."><img src="assets/clips/plush-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Toy pickup</span><small>Two toys &amp; basket</small></button>
+    <button data-clip="plush" data-group="robotics" data-fps="7" data-count="36" data-scene="plush" data-version="6.8" data-fit="Refined poses" aria-pressed="false" data-note="Two nearly identical toys start side by side. The robot puts the right one in the basket while the left one stays on the bench."><img src="assets/clips/plush-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Toy pickup</span><small>Two toys &amp; basket</small></button>
     <button data-clip="spin" data-group="everyday" data-spatial data-fps="9" data-count="47" data-scene="spin" data-version="6.5" data-fit="Refined poses" aria-pressed="false" data-note="Follow the can on top of the red box as the ball moves from behind the can to the front. Try the side view in 4D."><img src="assets/clips/spin-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Turntable</span><small>Ball, can &amp; box</small></button>
     <button data-clip="courtside" data-group="everyday" data-spatial data-fps="8" data-count="20" data-scene="courtside" data-version="6.7" data-fit="EgoTouch · 3 objects" aria-pressed="false" data-note="The basketball rises toward the pump while the football rests on the ledge."><img src="assets/clips/courtside-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Courtside</span><small>Two balls &amp; pump</small></button>
     <button data-clip="align" data-group="robotics" data-fps="4" data-count="12" data-scene="align" data-version="6.5" data-fit="RH20T · Refined poses" aria-pressed="false" data-note="Three cubes look alike. Follow the middle one as the gripper moves it next to the cube on the right."><img src="assets/clips/align-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Block alignment</span><small>Three wooden cubes</small></button>
     <button data-clip="checkout" data-group="everyday" data-version="6.6" data-fps="30" data-count="228" data-scene="" data-fit="Author video · Pi3X scene" aria-pressed="false" data-note="Watch the carton tilt in the left hand while the right hand lifts the can."><img src="assets/clips/checkout-thumb.webp?v=6.6" width="448" height="168" alt=""><span>Checkout</span><small>Carton &amp; can</small></button>
-    <button data-clip="shuttle" data-group="everyday" data-spatial data-fps="10" data-count="30" data-scene="shuttle" data-version="6.5" data-fit="Mask + flow" aria-pressed="false" data-note="The shuttlecock clears the rim of the tube. Watch the two shapes separate as the hands move apart."><img src="assets/clips/shuttle-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Badminton</span><small>Shuttlecock &amp; tube</small></button>
+    <button data-clip="shuttle" data-group="everyday" data-spatial data-fps="10" data-count="30" data-scene="shuttle" data-version="6.8" data-fit="Mask + flow" aria-pressed="false" data-note="The shuttlecock clears the rim of the tube. Watch the two shapes separate as the hands move apart."><img src="assets/clips/shuttle-thumb.webp?v=6.8" width="448" height="168" alt=""><span>Badminton</span><small>Shuttlecock &amp; tube</small></button>
     <button data-clip="paddle" data-group="everyday" data-spatial data-fps="10" data-count="37" data-scene="paddle" data-version="6.5" data-fit="Mask + flow" aria-pressed="false" data-note="The left hand closes around the handle. On the right, the reconstructed paddle stays visible beside its case."><img src="assets/clips/paddle-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Table tennis</span><small>Paddle &amp; case</small></button>
     <button data-clip="crossing" data-group="traffic" data-spatial data-fps="5" data-count="18" data-scene="crossing" data-version="6.7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="The silver sedan pulls ahead while the dark SUV stays close to the camera."><img src="assets/clips/crossing-thumb.webp?v=6.5" width="448" height="168" alt=""><span>At the lights</span><small>SUV &amp; sedan</small></button>
     <button data-clip="junction" data-group="traffic" data-spatial data-fps="4" data-count="13" data-scene="junction" data-version="6.7" data-fit="V2X-Real · Pi3X" aria-pressed="false" data-note="The silver car reaches the edge of the image first. Rotate the scene in 4D to see both cars in full."><img src="assets/clips/junction-thumb.webp?v=6.5" width="448" height="168" alt=""><span>Junction</span><small>Two cars crossing</small></button>
   </div>
-  <div class="caption reel-footer"><span>Choose a clip to loop it. Step through frames with the arrows.</span><a href="assets/clips/demos.mp4?v=6.7" download="COG4D-demos.mp4"><svg><use href="#down"/></svg>Download 15 demos</a></div>
+  <div class="caption reel-footer"><span>Choose a clip to loop it. Step through frames with the arrows.</span><a href="assets/clips/demos.mp4?v=6.8" download="COG4D-demos.mp4"><svg><use href="#down"/></svg>Download 15 demos</a></div>
   <details id="more-clips">
     <summary>More clips · Alternate fit and single objects</summary>
     <div class="clip-choices" role="group" aria-label="Alternate fit and single-object demos">
@@ -173,7 +173,7 @@
   <details class="sources"><summary>How these demos were made</summary>
     <p>In every paired demo, colored meshes show completed objects. Blue-gray points show surfaces visible in the input frame, including hands, grippers and the surrounding scene. For Checkout, we paired the original foreground render with Pi3X scene points estimated from the input video. In Novel view and the 4D viewer, we combine scene points from 13 frames for Cabinet, Courtside, At the lights and Junction. Other clips use the first frame for context.</p>
     <p>We use Pi3X for these demos and π³ in the paper. We refine selected poses offline using masks, optical flow and depth. In the fixed-camera RH20T clips, we fit stationary objects before the gripper obscures them. For Bin sorting, we fit the dark tray to its mask and depth, then position the balls using their outlines and the tray floor. In two frames where the gripper hides the button, we interpolate its height between nearby poses along the original viewing rays. For Brick placement, we refine contact with the board and sample colors from the input.</p>
-    <p>In Tabletop push and Turntable, optical flow helps estimate rotation. We use silhouettes and motion to refine the cabinet, paddle, badminton and toy pickup clips. The traffic scenes use one V2X-Real camera each. A moving crop follows the bus in City traffic. We keep the distant white car’s reference orientation as its position changes. Vehicles enter and leave the crop.</p>
+    <p>In Tabletop push, we use a fixed camera and hold objects still until they move in the video. We track the book and mug along the tabletop and use optical flow to estimate ball rotation here and in Turntable. We also track the basket rim in Toy pickup and the tube in Badminton during brief occlusions. The traffic scenes use one V2X-Real camera each. A moving crop follows the bus in City traffic. We keep the distant white car’s reference orientation as its position changes. Vehicles enter and leave the crop.</p>
     <p>All panels show the same instant. For clarity, we slow down selected clips. Tabletop push plays at 10 fps and the four RH20T clips at 4–5 fps. The traffic scenes play at 4–5 fps, Toy pickup shows every tenth source frame at 7 fps, and Courtside shows every other frame at 8 fps. The speed control is relative to these rates.</p>
   </details>
 </section>
@@ -182,7 +182,7 @@
   <div class="heading"><h2>One video.<br>One shape per track.</h2><p>A camera sees only part of a moving object. COG4D estimates its complete shape once, then finds where that same object belongs in each supported frame. Its size stays fixed as its pose changes.</p></div>
   <div class="film">
     <video id="film" controls playsinline preload="none" poster="assets/poster.webp?v=6.6" aria-label="Beyond Observed Surfaces, three-minute research video">
-      <source src="assets/overview.mp4?v=6.6" type="video/mp4">
+      <source src="assets/overview.mp4?v=6.8" type="video/mp4">
       <track kind="captions" src="assets/overview.vtt?v=6.2" label="English" srclang="en">
       <track kind="subtitles" src="assets/overview.zh.vtt?v=6.2" label="简体中文" srclang="zh-Hans">
     </video>
@@ -211,7 +211,7 @@
     <button data-start="140">02:20 <b>Scale</b></button>
     <button data-start="150">02:30 <b>Everyday scenes</b></button>
     <button data-start="160">02:40 <b>Limits</b></button>
-    <a href="assets/overview.mp4?v=6.6" download="COG4D.mp4"><svg><use href="#down"/></svg> MP4</a>
+    <a href="assets/overview.mp4?v=6.8" download="COG4D.mp4"><svg><use href="#down"/></svg> MP4</a>
   </div>
 </section>
 <section class="wrap block" id="explorer">

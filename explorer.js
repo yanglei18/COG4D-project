@@ -265,8 +265,9 @@
     });
     // Smooth only the camera, keeping all estimated transforms and gaps intact.
     const aspect = canvas.width / canvas.height;
-    if (tracing) {
-      // Fix the camera while tracing, so the entire track stays in frame.
+    if (tracing || scene.name==='push') {
+      // Keep the tabletop fixed while the ball rolls across the frame.
+      // Paths also need one shared view of the full trajectory.
       const lo = [0,1,2].map(j=>Math.min(...boxes.map(box=>box.lo[j])));
       const hi = [0,1,2].map(j=>Math.max(...boxes.map(box=>box.hi[j])));
       const origin = lo.map((v,j)=>(v+hi[j])/2);
