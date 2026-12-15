@@ -144,11 +144,11 @@
           float depth = q.z * -scale.z;
           float near = smoothstep(-1., .26, depth);
           float fade = 1. - smoothstep(.2, .96, depth);
-          vec3 natural = mix(vec3(luma), rgb, .86);
-          vec3 haze = vec3(.115,.19,.27);
-          vec3 backdrop = mix(haze, natural, .25 + .34 * near);
+          // Match the muted scene colors in the paired videos.
+          vec3 context = rgb * .33 + vec3(.25,.33,.39) * luma + vec3(.055,.114,.18);
+          vec3 backdrop = mix(vec3(.06,.10,.16), context, .55 + .45 * near);
           float edge = 1. - .62 * smoothstep(.68, 1.3, length(gl_Position.xy));
-          tint = vec4(backdrop, (.17 + .23 * near) * fade * edge);
+          tint = vec4(backdrop, (.22 + .30 * near) * fade * edge);
           return;
         }
         vec3 vivid = pow(max(mix(vec3(luma), rgb, 1.24), vec3(0.)), vec3(.78));
