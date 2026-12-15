@@ -54,9 +54,11 @@
     crossing:['SUV','Sedan'], boulevard:['Bus','SUV'], junction:['Dark car','Silver car'],
     shelf:['Bottle','Tube','Jar'], paddle:['Case','Paddle'], shuttle:['Shuttlecock','Tube'],
     plush:['Basket','Right toy','Left toy'], spin:['Ball','Can','Box'],
+    push:{0:'Book',1:'Ball',3:'Mug',4:'Box'}, sort:['Button','Ball','Bin'],
+    unbox:['Lid','Box','Cube'], bricks:['Board','Pink','White'], align:['Left','Right','Middle'],
     turntable:{0:'Ball',2:'Box'}, box:['Box'], occlusion:{1:'Box'}, rail:['Ball']
   };
-  const accents = ['#5ef5d6','#ffb579','#c8acff'];
+  const accents = ['#5ef5d6','#ffb579','#c8acff','#79caff'];
   let focusId = null, tracing = linked && params.get('paths')==='1';
   function merged() { return comparing || layer.value==='observed'; }
   function included(obj) { return merged() || focusId===null || obj.id===focusId; }
@@ -210,6 +212,7 @@
   const defaults = {
     crossing:[-.38,.24], boulevard:[-.25,.30], junction:[-.18,.28],
     shelf: [-.1,-.05], paddle: [.18,.08], shuttle: [-.20,-.08], occlusion: [.25,.15],
+    push:[.05,.03], sort:[.04,.04], unbox:[.04,.04], bricks:[-.03,.02], align:[.04,.04],
     plush: [-.08,.06], spin: [.1,.1], turntable: [.122,.133], box: [.42,.24], rail: [.237,-.123]
   };
   let scene, request, index = 0, yaw, pitch, zoom, view, bounds;
@@ -449,6 +452,11 @@
       shuttle:'Mask reprojection and optical flow refine the shuttlecock and tube poses.',
       spin:'We refine ball and can orientations with masks and optical flow. Their rotations are estimates. The box retains its original fit.',
       plush:'Masks, optical flow and depth refine the poses. Left and right refer to the toys at the start.',
+      push:'Select the ball and turn on Paths to follow it past the mug. Optical flow refines its rotation.',
+      sort:'Select the button to follow it from the dark tray into the pink bin.',
+      unbox:'Select the cube to see its path over the side of the box.',
+      bricks:'Select White to follow the brick as the gripper turns it above the board.',
+      align:'Left, Middle and Right refer to the cubes at the start. We refine orientation using their outlines.',
       turntable:'The ball uses a mask-guided fit. The box retains its original pose estimates.'
     }[name];
     el('scene-info').textContent = fit ? fit+' '+source : source;
@@ -525,6 +533,7 @@
       scene.fps = Number(clip.fps);
       scene.name = pending.name;
       scene.splat = {crossing:.019, boulevard:.015, junction:.015,
+        push:.022, sort:.022, unbox:.022, bricks:.022, align:.021,
         shelf:.028, paddle:.024, shuttle:.025, plush:.023, spin:.023, turntable:.021, box:.015, occlusion:.025, rail:.031}[scene.name];
       populateInstances();
       upload();

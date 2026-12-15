@@ -7,6 +7,25 @@
 #teaser-open svg,.reel-options svg,.match-actions svg{width:16px;height:16px}
 #teaser-open:hover{background:var(--aqua);color:var(--bg)}
 .reel-title h2{margin-right:auto}
+#demo-groups{display:flex;align-items:center;gap:6px;margin-top:14px}
+#demo-groups button{
+ display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:24px;
+ padding:7px 15px;font-weight:650;font-size:14px;color:#cbd9e8
+}
+#demo-groups button:hover{border-color:#6cfbea77;color:var(--aqua)}
+#demo-groups button[aria-pressed=true]{background:#102d34;color:var(--aqua);border-color:#6cfbea80}
+#demo-groups span{opacity:.77;font-size:.88em;font-variant-numeric:tabular-nums}
+#viewer .instance-bar{flex-wrap:wrap}
+@media(min-width:721px){
+ #multi-clips[data-group]:not([data-group=all]){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ #demo-groups{gap:4px;margin-top:12px}
+ #demo-groups button{justify-content:center;gap:4px;padding:8px 4px;flex:auto;font-size:clamp(11px,3vw,13px)}
+}
+@media(max-width:365px){
+ #demo-groups span{display:none}
+}
 #featured{color:#d3e2ef}
 #featured:hover{color:var(--aqua)}
 #explore-list,#inspect-frame{border:1px solid #6cfbea66;padding:8px 14px;border-radius:30px}

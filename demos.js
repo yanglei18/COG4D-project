@@ -96,6 +96,21 @@
   const clip=el('clip'),bar=el('reel-time'),repeat=el('repeat'),speed=el('speed');
   const choices=all('[data-clip]'), pair=document.querySelector('.pair');
   const extras=el('more-clips');
+  const gallery=el('multi-clips'), filters=all('#demo-groups [data-filter]');
+  const mainClips=choices.filter(b=>gallery.contains(b));
+  function filterClips(group){
+    gallery.dataset.group=group;
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===group)));
+    mainClips.forEach(b=>b.hidden=group!=='all' && b.dataset.group!==group);
+  }
+  function playGroup(group){
+    filterClips(group);
+    const first=mainClips.find(b=>!b.hidden);
+    repeat.value='all';
+    clip.loop=false;
+    select(first,reduced.matches?Math.floor(+first.dataset.count/2):undefined);
+  }
+  filters.forEach(b=>b.onclick=()=>playGroup(b.dataset.filter));
   let current=choices[0], fps=+current.dataset.fps,count=+current.dataset.count;
   function showFrame(){
     const i=frameOf(clip,fps,count);
@@ -154,6 +169,8 @@
   });
   function select(b,frame){
     if(!b)return;
+    // The 4D viewer can jump back to a clip outside the current filter.
+    if(b.hidden)filterClips(b.dataset.group);
     const changed=current!==b;
     current=b;
     if(extras.contains(b))extras.open=true;
@@ -185,15 +202,20 @@
     if(rect.top<65 || rect.bottom>innerHeight)center(pair);
   });
   const params=new URLSearchParams(location.search);
+  const group=params.get('group');
   const linked=choices.find(b=>b.dataset.clip===params.get('demo'));
   if(linked && location.hash==='#demos'){
     preferSpatial=params.get('view')==='spatial';
     repeat.value='one';
     clip.loop=true;
     select(linked,reduced.matches?Math.floor(+linked.dataset.count/2):undefined);
+  }else if(location.hash==='#demos' && filters.some(b=>b.dataset.filter===group)){
+    playGroup(group);
   }
   clip.onended=()=>{
-    if(repeat.value==='all')select(current.nextElementSibling||current.parentElement.firstElementChild);
+    if(repeat.value!=='all')return;
+    const list=Array.from(current.parentElement.querySelectorAll('[data-clip]:not([hidden])'));
+    select(list[(list.indexOf(current)+1)%list.length]);
   };
   speed.onchange=()=>{clip.defaultPlaybackRate=clip.playbackRate=+speed.value};
   repeat.onchange=()=>{clip.loop=repeat.value==='one'};
