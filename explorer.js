@@ -51,14 +51,16 @@
   canvas.after(overlay);
   const ink = overlay.getContext('2d');
   const labels = {
-    crossing:['SUV','Sedan'], boulevard:['Bus','SUV'], junction:['Dark car','Silver car'],
-    shelf:['Bottle','Tube','Jar'], paddle:['Case','Paddle'], shuttle:['Shuttlecock','Tube'],
+    crossing:['SUV','Sedan'], boulevard:['Bus','SUV','Gray','Dark','White'], junction:['Dark car','Silver car'],
+    shelf:['Lotion','Toothpaste','Jar','Perfume','Pump','Cream'], paddle:['Case','Paddle'], shuttle:['Shuttlecock','Tube'],
+    courtside:['Basketball','Pump','Football'],
     plush:['Basket','Right toy','Left toy'], spin:['Ball','Can','Box'],
-    push:{0:'Book',1:'Ball',3:'Mug',4:'Box'}, sort:['Button','Ball','Bin'],
-    unbox:['Lid','Box','Cube'], bricks:['Board','Pink','White'], align:['Left','Right','Middle'],
+    push:{0:'Book',1:'Ball',3:'Mug',4:'Box'}, sort:['Button','Basketball','Bin','Football','Tray'],
+    unbox:['Lid','Box','Cube'], bricks:{0:'Board',1:'Pink',2:'White',4:'Purple',5:'Yellow',6:'Blue'}, align:['Left','Right','Middle'],
     turntable:{0:'Ball',2:'Box'}, box:['Box'], occlusion:{1:'Box'}, rail:['Ball']
   };
-  const accents = ['#5ef5d6','#ffb579','#c8acff','#79caff'];
+  const accents = ['#5ef5d6','#ffb579','#c8acff','#79caff','#ffda52','#ff86b8'];
+  const brickColors = {green:'#5ef5d6',pink:'#ff86b8',white:'#ffffff',purple:'#b9a0ff',yellow:'#ffda52',blue:'#69baff'};
   let focusId = null, tracing = linked && params.get('paths')==='1';
   function merged() { return comparing || layer.value==='observed'; }
   function included(obj) { return merged() || focusId===null || obj.id===focusId; }
@@ -211,7 +213,7 @@
   const identity = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
   const defaults = {
     crossing:[-.38,.24], boulevard:[-.25,.30], junction:[-.18,.28],
-    shelf: [-.1,-.05], paddle: [.18,.08], shuttle: [-.20,-.08], occlusion: [.25,.15],
+    shelf: [-.1,-.05], courtside:[.05,.04], paddle: [.18,.08], shuttle: [-.20,-.08], occlusion: [.25,.15],
     push:[.05,.03], sort:[.04,.04], unbox:[.04,.04], bricks:[-.03,.02], align:[.04,.04],
     plush: [-.08,.06], spin: [.1,.1], turntable: [.122,.133], box: [.42,.24], rail: [.237,-.123]
   };
@@ -219,12 +221,12 @@
   let visible = false, playing = !reduced.matches, orbit = false, backdrop = true;
   let raf = 0, last = 0, lastOrbit = 0;
   const pointers = new Map();
-  function prepare(meta, bytes) {
+  function prepare(meta, bytes, name) {
     // Poses are row-major 3x4 matrices with the track scale already applied.
     const samples = meta.frames.map(() => []);
     for (const [number,obj] of meta.objects.entries()) {
       const xyz = new Float32Array(bytes, obj.offset, obj.count * 3);
-      obj.accent = accents[number];
+      obj.accent = name==='bricks' ? brickColors[obj.token] || accents[number] : accents[number];
       // Fixed centroid of the area-sampled canonical surface, transformed
       // by exactly the same scale and pose as its mesh in each frame.
       const center = [0,0,0];
@@ -445,10 +447,11 @@
       : 'Observed points show only visible surfaces with valid depth.';
     const fit = {
       crossing:'Select the SUV or sedan to follow it from the onboard camera.',
-      boulevard:'Choose Top and turn on Paths to see the bus and SUV move side by side.',
+      boulevard:'Choose Top and turn on Paths to see how the four cars move relative to the bus.',
       junction:'Follow both cars as the silver car leaves the camera’s field of view.',
       paddle:'Mask reprojection and optical flow refine the paddle and case poses.',
-      shelf:'Mask reprojection and optical flow refine all three poses.',
+      shelf:'Select Jar and turn on Paths to follow it between the other five items.',
+      courtside:'Select Pump to follow its tip as it approaches the basketball.',
       shuttle:'Mask reprojection and optical flow refine the shuttlecock and tube poses.',
       spin:'We refine ball and can orientations with masks and optical flow. Their rotations are estimates. The box retains its original fit.',
       plush:'Masks, optical flow and depth refine the poses. Left and right refer to the toys at the start.',
@@ -529,12 +532,12 @@
       const [meta,bytes] = await Promise.all([read(pending,'meta.json'),read(pending,'points.bin')]);
       if (request !== pending) return;
       if (meta.frames.length!==count) throw Error('Scene and clip lengths differ');
-      scene = prepare(meta,bytes);
+      scene = prepare(meta,bytes,pending.name);
       scene.fps = Number(clip.fps);
       scene.name = pending.name;
       scene.splat = {crossing:.019, boulevard:.015, junction:.015,
         push:.022, sort:.022, unbox:.022, bricks:.022, align:.021,
-        shelf:.028, paddle:.024, shuttle:.025, plush:.023, spin:.023, turntable:.021, box:.015, occlusion:.025, rail:.031}[scene.name];
+        shelf:.028, courtside:.023, paddle:.024, shuttle:.025, plush:.023, spin:.023, turntable:.021, box:.015, occlusion:.025, rail:.031}[scene.name];
       populateInstances();
       upload();
       time.disabled = false;

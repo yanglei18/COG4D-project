@@ -157,3 +157,8 @@
  #viewer .strip{padding-block:5px}
  #viewer .instance-bar{min-height:36px;padding-block:2px}
 }
+#viewer .instance-list:not([hidden]){flex-wrap:wrap;min-width:0}
+@media(max-width:840px){
+ #viewer .instance-bar{flex-wrap:nowrap}
+ #viewer #paths{flex-shrink:0}
+}

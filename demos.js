@@ -142,7 +142,8 @@
     el('featured').hidden=!!current.dataset.scene;
     spatial.setAttribute('aria-pressed',String(wide));
     el('observed-label').hidden=!(wide && layout==='both');
-    el('reel-result').textContent=wide?'Completed mesh':'COG4D reconstruction';
+    const hasContext=current.dataset.group && current.dataset.scene;
+    el('reel-result').textContent=wide?'Completed meshes':hasContext?'Meshes + scene points':'COG4D reconstruction';
     el('view-note').hidden=!wide;
     clip.setAttribute('aria-label',wide?'Input, observed points and mesh in sync':'Synchronized input and reconstruction');
   }
