@@ -75,7 +75,8 @@
     showFilm();
   };
   cover.onclick=()=>showFilm();
-  el('replay-28').onclick=()=>showFilm(90);
+  const frame28Start=85;
+  el('replay-28').onclick=()=>showFilm(frame28Start);
   film.onplay=()=>{cover.hidden=true};
   new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting && !fullscreen() && !film.paused)film.pause();
@@ -83,7 +84,7 @@
   film.onended=()=>{cover.hidden=false};
   chapters.forEach(button=>button.onclick=()=>showFilm(+button.dataset.start));
   film.ontimeupdate=()=>{
-    el('film-inspect').hidden=!(film.currentTime>=90 && film.currentTime<110);
+    el('film-inspect').hidden=!(film.currentTime>=frame28Start && film.currentTime<95);
     const active=chapters.filter(b=> +b.dataset.start<=film.currentTime).pop();
     chapters.forEach(b=>b.setAttribute('aria-current',String(b===active)));
   };
@@ -92,7 +93,7 @@
   const captions=framework.querySelector('figcaption').children;
   const stages=controls.querySelectorAll('button');
   const stageVideo=el('watch-stage');
-  const stageTimes=[20,30,40,60];
+  const stageTimes=[30,40,50,60];
   const stageNames=['framework','decomposition','completion','grounding'];
   let currentStage=0;
   stageVideo.onclick=()=>showFilm(stageTimes[currentStage]);

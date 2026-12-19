@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="main.css?v=6">
   <link rel="stylesheet" href="explorer-v6.css?v=6">
   <link rel="stylesheet" href="presentation.css?v=6.5">
-  <script defer src="page.js?v=6.2"></script>
+  <script defer src="page.js?v=7.0"></script>
   <script defer src="assets/grounding/turn-data.js?v=6.2"></script>
   <script defer src="demos.js?v=6.7"></script>
   <script defer src="explorer.js?v=6.8"></script>
@@ -181,11 +181,18 @@
   <div class="eyebrow">Overview</div>
   <div class="heading"><h2>One video.<br>One shape per track.</h2><p>A camera sees only part of a moving object. COG4D estimates its complete shape once, then finds where that same object belongs in each supported frame. Its size stays fixed as its pose changes.</p></div>
   <div class="film">
-    <video id="film" controls playsinline preload="none" poster="assets/poster.webp?v=6.6" aria-label="Beyond Observed Surfaces, three-minute research video">
-      <source src="assets/overview.mp4?v=6.8" type="video/mp4">
-      <track kind="captions" src="assets/overview.vtt?v=6.2" label="English" srclang="en">
-      <track kind="subtitles" src="assets/overview.zh.vtt?v=6.2" label="简体中文" srclang="zh-Hans">
+    <video id="film" controls playsinline preload="none" poster="assets/poster.webp?v=7.0" aria-label="Beyond Observed Surfaces, three-minute research video">
+      <source src="assets/overview.mp4?v=7.0" type="video/mp4">
+      <track kind="captions" src="assets/overview.vtt?v=7.0" label="English" srclang="en">
+      <track kind="subtitles" src="assets/overview.zh.vtt?v=7.0" label="简体中文" srclang="zh-Hans">
     </video>
+    <script>
+      if (location.protocol === 'file:') {
+        const captions = document.createElement('script');
+        captions.src = 'assets/overview-local.js?v=7.0';
+        document.head.appendChild(captions);
+      }
+    </script>
     <button id="film-play" aria-label="Play introduction"><svg><use href="#play"/></svg></button>
   </div>
   <div class="film-caption" hidden>
@@ -200,18 +207,18 @@
   </div>
   <button id="film-inspect" class="detail-link" hidden>Inspect the matches in frame 028 <svg><use href="#right"/></svg></button>
   <div class="chapters">
-    <button data-start="0">00:00 <b>Checkout</b></button>
-    <button data-start="20">00:20 <b>Framework</b></button>
-    <button data-start="40">00:40 <b>Completion</b></button>
-    <button data-start="60">01:00 <b>Grounding</b></button>
-    <button data-start="90">01:30 <b>Matches</b></button>
-    <button data-start="110">01:50 <b>Three objects</b></button>
-    <button data-start="120">02:00 <b>Shape</b></button>
-    <button data-start="130">02:10 <b>Placement</b></button>
-    <button data-start="140">02:20 <b>Scale</b></button>
-    <button data-start="150">02:30 <b>Everyday scenes</b></button>
-    <button data-start="160">02:40 <b>Limits</b></button>
-    <a href="assets/overview.mp4?v=6.8" download="COG4D.mp4"><svg><use href="#down"/></svg> MP4</a>
+    <button data-start="0">00:00 <b>Shared scale</b></button>
+    <button data-start="30">00:30 <b>Framework</b></button>
+    <button data-start="40">00:40 <b>Tracking</b></button>
+    <button data-start="50">00:50 <b>Completion</b></button>
+    <button data-start="60">01:00 <b>3D matches</b></button>
+    <button data-start="85">01:25 <b>Joint grounding</b></button>
+    <button data-start="105">01:45 <b>Multiple objects</b></button>
+    <button data-start="125">02:05 <b>Shape</b></button>
+    <button data-start="135">02:15 <b>Placement</b></button>
+    <button data-start="145">02:25 <b>Street scenes</b></button>
+    <button data-start="157.5">02:38 <b>Limits</b></button>
+    <a href="assets/overview.mp4?v=7.0" download="COG4D-V7.mp4"><svg><use href="#down"/></svg> MP4</a>
   </div>
 </section>
 <section class="wrap block" id="explorer">
@@ -265,7 +272,7 @@
     </figcaption>
   </figure>
   <div class="framework-links">
-    <button id="watch-stage" class="detail-link"><svg><use href="#play"/></svg>Watch framework · 00:20</button>
+    <button id="watch-stage" class="detail-link"><svg><use href="#play"/></svg>Watch framework · 00:30</button>
     <a href="assets/COG4D.pdf#page=4" class="detail-link" target="_blank" rel="noopener">Open Figure 2 in the paper <svg><use href="#arrow"/></svg></a>
   </div>
   <div class="match-intro"><h3>From pixel matches to 3D pairs</h3><p>The video pointmap gives the scene position of a matched pixel. The render index identifies its partner on the canonical shape. Select a match below to compare their coordinates.</p></div>
@@ -324,7 +331,7 @@
     </div>
     <div id="proposal-grid"></div>
     <p id="proposal-readout" aria-live="polite"></p>
-    <button id="replay-28" class="detail-link" hidden><svg><use href="#play"/></svg>Watch this example at 01:30</button>
+    <button id="replay-28" class="detail-link" hidden><svg><use href="#play"/></svg>Watch this example at 01:25</button>
   </div>
   <p class="note fit-note">Drag along the curves to inspect the matches. Both solvers use the same mesh and candidate matches in this Pi3X replay. Their selections differ in <strong>7 of the 58 frames shown</strong>. Scales are relative to the joint fit (1.00×).</p>
 </section>
